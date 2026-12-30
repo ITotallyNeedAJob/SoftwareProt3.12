@@ -1,4 +1,4 @@
-HOW TO DEVOIRTUALIZE VMPROTECT 3.11 — A FIELD GUIDE
+HOW TO DEVIRTUALIZE VMPROTECT 3.11 — A FIELD GUIDE
 Written from a real reconstruction project. Read this before you touch a binary.
 
 0. WHAT "DEVOIRTUALIZATION" ACTUALLY MEANS
