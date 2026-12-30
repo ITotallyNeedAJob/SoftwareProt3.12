@@ -1,0 +1,25 @@
+QWidget {
+    background-color: #f5f5f5;
+    color: #202020;
+}
+QMainWindow, QDialog {
+    background-color: #ffffff;
+}
+QMenuBar, QMenu, QStatusBar {
+    background-color: #ececec;
+    color: #202020;
+}
+QLineEdit, QPlainTextEdit, QTreeView, QTableView, QComboBox, QSpinBox {
+    background-color: #ffffff;
+    color: #202020;
+    selection-background-color: #cce4f7;
+}
+QPushButton {
+    background-color: #e8e8e8;
+    color: #202020;
+    border: 1px solid #b0b0b0;
+    padding: 4px 10px;
+}
+QTabWidget::pane {
+    border: 1px solid #c0c0c0;
+}

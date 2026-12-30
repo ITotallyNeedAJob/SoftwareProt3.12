@@ -1,0 +1,98 @@
+#pragma once
+#include <cstdint>
+#include <cstddef>
+using u8 = std::uint8_t;
+using u16 = std::uint16_t;
+using u32 = std::uint32_t;
+using u64 = std::uint64_t;
+#define FIELD8(p,o) (*(u8*)((u8*)(std::uintptr_t)(p)+(o)))
+#define FIELD32(p,o) (*(u32*)((u8*)(std::uintptr_t)(p)+(o)))
+#define PTR32(p,o) ((void*)(std::uintptr_t)FIELD32(p,o))
+struct ByteVec { u32 data; u32 end; u32 cap; };
+struct Doc;
+struct Node;
+struct Settings { u8 raw[0x58]; };
+struct Window { u8 raw[0xC40]; };
+struct Variant { u32 lo; u32 hi; };
+extern const char* const S25_STR_BUILD;
+extern const char* const S25_STR_FILES;
+extern const char* const S25_STR_LICENSES;
+extern const char* const S25_STR_REFERENCES;
+extern const char* const S25_STR_WATERMARKS;
+extern const char* const S25_STR_UINT64;
+extern const char* const S25_STR_OUT_OF_RANGE;
+extern const char* const S25_STR_AUTOSAVE;
+extern const char* const S25_STR_WATERMARK;
+extern const char* const S25_STR_ID;
+extern const char* const S25_FMT_X8;
+extern const char* const S25_FMT_X16;
+extern const char* const S25_FMT_LLU;
+extern const char* const S25_STR_ELF_ARCH;
+extern const char* const S25_STR_NET_ARCH;
+extern const char* const S25_STR_PE_ARCH;
+extern const char* const S25_STR_FOLDERS;
+extern const char* const S25_STR_UNDO;
+extern const char* const S25_STR_REDO;
+extern const char* const S25_STR_CUT;
+extern const char* const S25_STR_COPY;
+extern const char* const S25_STR_PASTE;
+extern const char* const S25_STR_DELETE;
+extern const char* const S25_STR_SELECT_ALL;
+extern const char* const S25_STR_SEPARATOR;
+extern const char* const S25_SEPARATOR;
+extern const char* const S25_STR_LANGUAGE;
+extern const char* const S25_STR_UTF8;
+extern const char* const S25_STR_DOCUMENT;
+extern const char* const S25_STR_SETTINGS;
+extern const u32 S25_THROW_SITE;
+extern "C" {
+u32 s25_F2C150(const char*);
+u32 s25_E4AAC0(u32, ByteVec*, void*);
+u32 s25_F2ABC0(const char*, u32);
+void* s25_1108DE0(void*, const char*, u32);
+u32 s25_1108500(void*, u32);
+u32 s25_1108B90(void*, u32);
+void s25_throw_out_of_range(const char*, u32);
+void s25_vcall1(u32, u32);
+u32 s25_vcall_slot(u32, u32);
+void s25_EC4E70(void*);
+void s25_sync_EC56C0(void*);
+void s25_10F1630(const char*, u32);
+u32 s25_10F1530(u32, u32);
+u64 s25_E7F4A0(u32);
+void s25_2EDA7EB(void*, u32);
+void s25_2B39626(u32);
+u32 s25_10F05F0(u32, const char*);
+u32 s25_10F1370(u32, const char*, u32*);
+u32 s25_10F09E0(u32, u32);
+u32 s25_114030A(u32);
+u32 s25_10EEB40(u32, const char*);
+void s25_10F0680(u32, u32);
+void s25_E653D0(char*, const char*, u32, u32);
+void s25_E2B1E0(char*, u32, const char*, u32, u32);
+void s25_vcall3(u32, char*, u32, u32);
+u32 s25_11079C0(void*);
+u32 s25_11076D0(void*, u32);
+void s25_1107270(void*, const char*, u32, u32);
+void s25_1107FB0(void*, u32);
+u32 s25_vcall_E8(Window*, u32, u32, u32);
+void s25_7C3650(u32);
+u32 s25_10EB9B0(u32);
+u32 s25_10EB9A0(u32);
+u32 s25_10CCC80(u32);
+void s25_set_action(Window*, const char*, u32, u32);
+void s25_7C5CE0(u32, u32, u32, u32);
+u32 s25_7CC5C0(u32*, const char*, u32);
+void s25_E649A0(u32, u32);
+void s25_10F15B0(u32, u32*, u32);
+void s25_2C55A68(u32, u32);
+void s25_27C1A8B(u32, u32);
+void s25_1140356(u32);
+void s25_1146F18();
+u32 s25_10F0860(u32, u32, u32);
+void s25_10EF1B0(u32);
+u32 s25_10EE910(u32, const char*, const char*, u32);
+void s25_2FABB10(u32);
+void s25_10EEE40(u32);
+void s25_7D15D0(u32, const char*);
+}

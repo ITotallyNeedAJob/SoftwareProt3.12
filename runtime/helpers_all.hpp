@@ -1,0 +1,10 @@
+#pragma once
+#include "../third-party/devirt/vm_context_full.hpp"
+#include "../third-party/devirt/types.hpp"
+#include "helpers/func_a.hpp"
+#include "helpers/resolver_state.hpp"
+#include "helpers/f08_helper.hpp"
+#include "helpers/f10_addr_helper.hpp"
+#include "helpers/f11_helper.hpp"
+#include "helpers/f16_byte_helper.hpp"
+#include "helpers/f16stream.hpp"

@@ -1,0 +1,93 @@
+#pragma once
+#include <cstddef>
+#include <cstdint>
+namespace v312 {
+inline constexpr std::size_t kTrace11PacketCount312 = 728u;
+inline constexpr std::size_t kTrace11ConsecutivePairs312 = 727u;
+inline constexpr std::size_t kTrace11CheckCount312 = 12u;
+inline constexpr std::size_t kTrace11InlineHexLen312 = 113120u;
+inline constexpr std::uint32_t kTrace11FSite312 = 0x191f513u;
+inline constexpr std::uint32_t kTrace11FAdd312 = 0x0f353f91u;
+inline constexpr std::uint32_t kTrace11FXorOne312 = 0x4896c50au;
+inline constexpr std::uint32_t kTrace11FXorTwo312 = 5u;
+inline constexpr std::uint32_t kTrace11FInc312 = 1u;
+inline constexpr std::uint32_t kTrace11ASite312 = 0x18b6546u;
+inline constexpr std::uint32_t kTrace11AAddBase312 = 0xd135f202u;
+inline constexpr std::uint32_t kTrace11AAdd312 = 0xce7905b5u;
+inline constexpr std::uint32_t kTrace11ARbpTerm312 = 0x8e62abe8u;
+inline constexpr std::uint32_t kTrace11ASbb312 = 0x8f0b8a27u;
+inline constexpr std::uint32_t kTrace11ASbbCarry312 = 1u;
+inline constexpr std::uint32_t kTrace11APtrBase312 = 0x18b65b5u;
+inline constexpr std::uint32_t kTrace11StubFRva312 = 0x190faeau;
+inline constexpr std::uint32_t kTrace11StubFPre312 = 0x191f539u;
+inline constexpr std::int32_t kTrace11StubFImm312 = -0x68ff3;
+inline constexpr std::uint32_t kTrace11StubFImmU312 = 0xfff9700du;
+inline constexpr std::uint32_t kTrace11StubFRvaTarget312 = 0x18b6546u;
+inline constexpr std::uint32_t kTrace11StubARva312 = 0x190f667u;
+inline constexpr std::uint32_t kTrace11StubAPre312 = 0x15673f3u;
+inline constexpr std::uint32_t kTrace11StubAImm312 = 0x00411a3au;
+inline constexpr std::uint32_t kTrace11Trampoline312 = 0x1978e2du;
+inline constexpr std::uint32_t kTrace11R8AtH1Observed312 = 0x191f513u;
+inline constexpr std::uint32_t kTrace11PostH1Observed312 = 0x18b6546u;
+inline constexpr std::uint32_t kTrace11PostH2Observed312 = 0x1978e2du;
+inline constexpr std::uint32_t kTrace11H2RsiDelta312 = 8u;
+inline constexpr std::uint8_t kTrace11FlagHasNext312 = 1u;
+inline constexpr std::uint8_t kTrace11FlagWrap312 = 2u;
+struct Trace11Packet312 {
+std::uint32_t seq_h1;
+std::uint32_t seq_h2;
+std::uint32_t ip;
+std::uint32_t key_in;
+std::uint32_t d1_raw;
+std::uint32_t v1;
+std::uint32_t body_rva;
+std::uint32_t key_after_d1;
+std::uint32_t d2_raw;
+std::uint32_t v2;
+std::uint32_t r9_ptr_rva;
+std::uint32_t key_after_d2;
+std::uint32_t next_f_seq;
+std::uint32_t next_f_ip;
+std::uint32_t inline_hex_off;
+std::uint16_t inline_len;
+std::uint8_t flags;
+std::uint8_t reserved;
+};
+struct Trace11Decoded312 {
+std::uint32_t v1;
+std::uint32_t body_rva;
+std::uint32_t key_after_d1;
+std::uint32_t v2;
+std::uint32_t r9_ptr_rva;
+std::uint32_t key_after_d2;
+};
+struct Trace11Validation312 {
+std::size_t packets;
+std::size_t all_ok;
+std::size_t consecutive_pairs;
+std::size_t consecutive_ok;
+std::size_t check_ok[kTrace11CheckCount312];
+std::size_t check_bad[kTrace11CheckCount312];
+std::size_t layout_ok;
+std::size_t layout_bad;
+std::size_t distinct_body_rvas;
+std::size_t distinct_v2;
+std::size_t distinct_r9_ptrs;
+std::size_t inline_packets;
+std::size_t wrap_packets;
+std::size_t inline_hex_len;
+std::size_t inline_hex_bad_chars;
+bool ok;
+};
+extern const Trace11Packet312 kTrace11Packets312[kTrace11PacketCount312];
+extern const char kTrace11InlineHex312[kTrace11InlineHexLen312 + 1u];
+std::uint32_t trace11_bswap32_312(std::uint32_t value) noexcept;
+std::int32_t trace11_sign_extend32_312(std::uint32_t value) noexcept;
+std::uint32_t trace11_f_decode_312(std::uint32_t raw1, std::uint32_t key, std::uint32_t* key_after) noexcept;
+std::uint32_t trace11_a_decode_312(std::uint32_t raw2, std::uint32_t key, std::uint32_t* key_after) noexcept;
+bool decode_trace11_packet_312(const Trace11Packet312& rec, Trace11Decoded312* out) noexcept;
+bool check_trace11_packet_312(const Trace11Packet312& rec, std::uint32_t* failed_mask) noexcept;
+const Trace11Packet312* trace11_packets_312(std::size_t* count) noexcept;
+const char* trace11_inline_hex_312(std::size_t* len) noexcept;
+Trace11Validation312 validate_trace11_packets_312() noexcept;
+}
