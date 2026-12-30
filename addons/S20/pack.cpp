@@ -3,7 +3,7 @@
 #include <cstring>
 #include <fstream>
 #include <limits>
-namespace vmp311::packer {
+namespace vmp312::packer {
 namespace {
 std::uint16_t get16(const std::vector<std::uint8_t>& d, std::size_t o) {
     return static_cast<std::uint16_t>(d[o]) | static_cast<std::uint16_t>(static_cast<std::uint16_t>(d[o + 1u]) << 8u);

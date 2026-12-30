@@ -90,7 +90,7 @@ const char* command_name(IntelCommandType t) {
     };
     if (static_cast<unsigned>(t) < sizeof(names)/sizeof(names[0])) return names[t];
     switch (t) {
-    case cmMax: return "<3.11>";
+    case cmMax: return "<3.12>";
     default: return "?";
     }
 }

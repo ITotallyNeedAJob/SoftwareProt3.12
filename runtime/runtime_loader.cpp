@@ -2,7 +2,7 @@
 #include "runtime_loader.hpp"
 #include <cstring>
 #include <limits>
-namespace vmp311 {
+namespace vmp312 {
 namespace loader {
 const std::uint8_t kEvPeSignature[] = {
     0x50,0x45,0x00,0x00,0x4c,0x01,0x0a,0x00

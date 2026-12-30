@@ -6,7 +6,7 @@
 #include <functional>
 #include <string>
 #include <vector>
-namespace vmp311::packer {
+namespace vmp312::packer {
 enum class Variant : unsigned {
     GuiX86 = 0u,
     GuiX64 = 1u,

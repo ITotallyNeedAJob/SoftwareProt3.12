@@ -1,8 +1,8 @@
-#ifndef VMP311_ERRORS_HPP
-#define VMP311_ERRORS_HPP
+#ifndef VMP312_ERRORS_HPP
+#define VMP312_ERRORS_HPP
 #include <cstddef>
 #include <cstdint>
-namespace vmp311 {
+namespace vmp312 {
 namespace errors {
 inline constexpr std::uint32_t kImageRuntimeBase = 0x7C0000u;
 inline constexpr std::uint32_t kNoRva = 0xFFFFFFFFu;
@@ -11,18 +11,18 @@ struct ByteString {
     const char* text;
     const char* bytes;
 };
-inline constexpr std::size_t kGuiKeyCount = 159u;
-inline constexpr std::size_t kGuiMessageCount = 170u;
-inline constexpr std::size_t kDialogCount = 5u;
-inline constexpr std::size_t kEmbeddedErrorNameCount = 978u;
-inline constexpr std::size_t kMarkerCount = 18u;
-inline constexpr std::size_t kStatusStringCount = 1487u;
-extern const ByteString kStatusStrings[kStatusStringCount];
-extern const ByteString kGuiKeys[kGuiKeyCount];
-extern const ByteString kGuiMessages[kGuiMessageCount];
-extern const ByteString kDialogs[kDialogCount];
-extern const ByteString kEmbeddedErrorNames[kEmbeddedErrorNameCount];
-extern const ByteString kMarkers[kMarkerCount];
+inline constexpr std::size_t kLegacyGuiKeyCount = 159u;
+inline constexpr std::size_t kLegacyGuiMessageCount = 170u;
+inline constexpr std::size_t kLegacyDialogCount = 5u;
+inline constexpr std::size_t kLegacyEmbeddedErrorNameCount = 978u;
+inline constexpr std::size_t kLegacyMarkerCount = 18u;
+inline constexpr std::size_t kLegacyStatusStringCount = 1487u;
+extern const ByteString kLegacyStatusStrings[kLegacyStatusStringCount];
+extern const ByteString kLegacyGuiKeys[kLegacyGuiKeyCount];
+extern const ByteString kLegacyGuiMessages[kLegacyGuiMessageCount];
+extern const ByteString kLegacyDialogs[kLegacyDialogCount];
+extern const ByteString kLegacyEmbeddedErrorNames[kLegacyEmbeddedErrorNameCount];
+extern const ByteString kLegacyMarkers[kLegacyMarkerCount];
 enum SerialStateFlag : std::uint32_t {
     SERIAL_STATE_SUCCESS                = 0x00000000u,
     SERIAL_STATE_FLAG_CORRUPTED         = 0x00000001u,

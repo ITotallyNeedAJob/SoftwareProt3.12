@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 int main() {
-    using namespace vmp11;
+    using namespace vmp312;
     VerifyKey key;
     key.nBits = 2048;
     key.publicExponent = *base64DecodeStrict("AAEAAQ==");

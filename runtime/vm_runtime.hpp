@@ -1,12 +1,12 @@
-#ifndef VMP311_VM_RUNTIME_HPP
-#define VMP311_VM_RUNTIME_HPP
+#ifndef VMP312_VM_RUNTIME_HPP
+#define VMP312_VM_RUNTIME_HPP
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
 #include "../third-party/devirt/vm_context_full.hpp"
-namespace vmp311 {
+namespace vmp312 {
 namespace runtime {
 using VmContext = devirt::vmctx::FullVmContext;
 using u8  = std::uint8_t;

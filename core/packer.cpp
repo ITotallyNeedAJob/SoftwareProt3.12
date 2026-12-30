@@ -6,7 +6,7 @@
 #include <fstream>
 #include <limits>
 #include <utility>
-namespace vmp311::packer {
+namespace vmp312::packer {
 namespace {
 void put32(std::uint8_t* p, std::uint32_t v) {
     p[0] = static_cast<std::uint8_t>(v & 0xffu);

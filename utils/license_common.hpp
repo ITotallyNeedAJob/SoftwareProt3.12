@@ -1,5 +1,5 @@
-#ifndef VMP11_LICENSE_COMMON_HPP
-#define VMP11_LICENSE_COMMON_HPP
+#ifndef VMP312_LICENSE_COMMON_HPP
+#define VMP312_LICENSE_COMMON_HPP
 #include <cstddef>
 #include <cstdint>
 #include <iosfwd>
@@ -7,7 +7,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
-namespace vmp11 {
+namespace vmp312 {
 std::vector<std::uint8_t> bytesOf(std::string_view s);
 enum class Error : int {
     AllRight                      = 0,

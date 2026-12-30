@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311::packer {
+namespace vmp312::packer {
 enum class RegionKind : unsigned { Encrypted = 0u, Plaintext = 1u };
 struct SectionSpec {
     std::string name;

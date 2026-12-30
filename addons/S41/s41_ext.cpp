@@ -13,7 +13,7 @@ std::optional<std::string> attrOf(std::string_view tag, std::string_view name) {
 }
 ConfigExt parseExt(std::string_view xml) {
     ConfigExt out;
-    out.base = vmp11::parseLicenseManagerXml(xml);
+    out.base = vmp312::parseLicenseManagerXml(xml);
     const std::size_t m = xml.find("<LicenseManager");
     if (m == std::string_view::npos) return out;
     const std::size_t me = xml.find('>', m);
@@ -47,20 +47,20 @@ ConfigExt parseExt(std::string_view xml) {
     }
     return out;
 }
-std::string makeProductParams(const vmp11::ProductInfo& product) {
+std::string makeProductParams(const vmp312::ProductInfo& product) {
     const std::string xml = std::string("<vmp-lm-product algorithm=\"RSA\" bits=\"") +
         std::to_string(product.nBits) + "\" exp=\"" +
-        vmp11::base64Encode(product.privateExponent, false) + "\" mod=\"" +
-        vmp11::base64Encode(product.modulus, false) + "\" product=\"" +
-        vmp11::base64Encode(product.productCode, false) + "\"/>";
-    return vmp11::base64Encode(vmp11::bytesOf(xml), false);
+        vmp312::base64Encode(product.privateExponent, false) + "\" mod=\"" +
+        vmp312::base64Encode(product.modulus, false) + "\" product=\"" +
+        vmp312::base64Encode(product.productCode, false) + "\"/>";
+    return vmp312::base64Encode(vmp312::bytesOf(xml), false);
 }
-std::optional<vmp11::ProductInfo> parseProductParams(std::string_view text) {
+std::optional<vmp312::ProductInfo> parseProductParams(std::string_view text) {
     std::string xml;
     if (text.find("<vmp-lm-product") != std::string_view::npos) {
         xml = std::string(text);
     } else {
-        const auto decoded = vmp11::base64DecodeStrict(text);
+        const auto decoded = vmp312::base64DecodeStrict(text);
         if (!decoded) return std::nullopt;
         xml.assign(decoded->begin(), decoded->end());
     }
@@ -77,12 +77,12 @@ std::optional<vmp11::ProductInfo> parseProductParams(std::string_view text) {
     if (!algo || *algo != "RSA" || !bits || !exp || !mod || !product) return std::nullopt;
     const int n = std::atoi(bits->c_str());
     if (n <= 0) return std::nullopt;
-    const auto ex = vmp11::base64DecodeStrict(*exp);
-    const auto mo = vmp11::base64DecodeStrict(*mod);
-    const auto pc = vmp11::base64DecodeStrict(*product);
-    if (!ex || !mo || !pc || pc->size() != vmp11::kProductCodeSize) return std::nullopt;
-    vmp11::ProductInfo out;
-    out.algorithm = vmp11::kAlgorithmRsa;
+    const auto ex = vmp312::base64DecodeStrict(*exp);
+    const auto mo = vmp312::base64DecodeStrict(*mod);
+    const auto pc = vmp312::base64DecodeStrict(*product);
+    if (!ex || !mo || !pc || pc->size() != vmp312::kProductCodeSize) return std::nullopt;
+    vmp312::ProductInfo out;
+    out.algorithm = vmp312::kAlgorithmRsa;
     out.nBits = static_cast<std::size_t>(n);
     out.privateExponent = *ex;
     out.modulus = *mo;

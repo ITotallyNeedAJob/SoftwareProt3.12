@@ -1,11 +1,11 @@
-#ifndef VMP311_S48_INVENTORY_HPP
-#define VMP311_S48_INVENTORY_HPP
+#ifndef VMP312_S48_INVENTORY_HPP
+#define VMP312_S48_INVENTORY_HPP
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace s48 {
 enum class Verdict { Confirmed, Absent, Unresolved, Behavioral };
 enum class Action { Forward, HandleContinue, SpoofReturn };

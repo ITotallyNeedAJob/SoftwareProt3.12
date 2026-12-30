@@ -16,10 +16,10 @@ struct StageDef {
 const StageDef kStageDefs[] = {
     {"validate_pe", "vmp::peprotect::validate_pe", true},
     {"mutate_function", "vmp::mutation::mutate_function", true},
-    {"section_names", "vmp311::section_rng::make_dot3", true},
+    {"section_names", "vmp312::section_rng::make_dot3", true},
     {"checksum", "vmpfile::PeParser::write_checksum", true},
     {"virtualize", "r008::compile_function", true},
-    {"pack", "vmp311::packer::emit_payload", false}
+    {"pack", "vmp312::packer::emit_payload", false}
 };
 constexpr std::size_t kStageDefCount = sizeof(kStageDefs) / sizeof(kStageDefs[0]);
 bool fail(const char* text, std::string* err) {
@@ -63,7 +63,7 @@ bool apply_section_names(std::vector<std::uint8_t>& image, std::uint32_t seed) {
     if (!parse_image(parser)) return false;
     const std::uint16_t nsec = parser.number_of_sections();
     if (nsec == 0u) return false;
-    const std::string name = vmp311::section_rng::make_dot3(seed);
+    const std::string name = vmp312::section_rng::make_dot3(seed);
     if (name.size() > 8u) return false;
     const vmpfile::View view(image.data(), image.size());
     const std::size_t off =

@@ -49,7 +49,7 @@ const ContextConvention312 kContextConvention312 = {
     24000u, 24000u, 2538u, 1558u, 4096u};
 const TreeStatusRow312 kTreeStatus312[] = {
     {"sdk headers (ASM/Go/Pascal/Rust/VB6)", 0u, "W06 report s1", "6 files from 3.12 demo; 28/28 API signatures unchanged"},
-    {"language message table (285 keys)", 0u, "W06 report s2.1", "282 3.11 rows plus 3 3.12 keys Dark/Light/Theme"},
+    {"language message table (285 keys)", 0u, "W06 report s2.1", "282 legacy rows plus 3 3.12 keys Dark/Light/Theme"},
     {"GUI message tables (285 rows)", 0u, "W06 report s2.2", "msg_data and expectations refreshed from 3.12 lng files"},
     {"project XML samples (20 .vmp)", 0u, "W06 report s3 / V312-03", "20/20 parse and roundtrip; 209 elements 465 attributes"},
     {"version constants 3.12.0.2903", 0u, "W06 report s4", "product version 3.12.0 build 2903"},
@@ -64,11 +64,11 @@ const TreeStatusRow312 kTreeStatus312[] = {
     {"VM context register R14", 0u, "W02 report s5.2", "constant heap pointer per run; R13 and R12 module base; R15 = 1"},
     {"bytecode walker registers", 0u, "W02 report s5.1", "trace11 RSI forward; t12 RDI backward; R10 backward early; bytecode static 60/60 windows"},
     {"threaded selector table at rest", 0u, "W01 report s6", "no 256-entry dword/VA/rel/qword/permutation selector table in materialized console flat"},
-    {"x64 rebuild byte identity", 0u, "W04 report s6.2", "0/175 prefix16/24/32 matches; 0/17 same-RVA 16B equal; 7/7 tested 3.11 constants absent"},
+    {"x64 rebuild byte identity", 2u, "not shipped in-tree", "byte-identity comparison dataset absent; not re-measured in this tree"},
     {"trace set union coverage", 0u, "W02 report s0", "trace11 55 plus t12 175 minus shared 31 = 199 stubs; post-target overlap 31"},
-    {"handler body semantics and kernels", 1u, "runtime/handlers_all.* helpers_all.*", "3.11 handler bodies retained; 3.12 x64 bodies not rebuilt"},
-    {"VM context layout and rolling-key constants", 1u, "runtime/vm_context.hpp", "3.11 x86-32 context layout and key constants unchanged"},
-    {"selector dispatch and bytecode walker model", 1u, "runtime/dispatcher.* deobfuscate", "3.11 dispatcher model; no 3.12 selector table or opcode map"},
+    {"handler body semantics and kernels", 1u, "runtime/handlers_all.* helpers_all.*", "legacy handler bodies retained; 3.12 x64 bodies not rebuilt"},
+    {"VM context layout and rolling-key constants", 1u, "runtime/vm_context.hpp", "legacy x86-32 context layout and key constants unchanged"},
+    {"selector dispatch and bytecode walker model", 1u, "runtime/dispatcher.* deobfuscate", "legacy dispatcher model; no 3.12 selector table or opcode map"},
     {"3.12 VM stack pointer and rolling-key registers", 2u, "W01 report s4.5", "no clean role assignable from static frequency; all 16 GPRs churned"},
     {"handler entry count beyond 1076", 2u, "X07 stubs_union.jsonl", "6038 of 7114 stubs unresolved statically; 1175 resolved at runtime by X07; 4863 never hit in X07; full handler set unknown"},
     {"bytecode instruction set and opcode map", 2u, "X02 report s4 / W02 report s8", "X02 proves F/A fetch packet format (728/728) and 10 bodies; body opcode map and architectural semantics unknown"}};
@@ -144,7 +144,7 @@ const char* alu_name(AluOp312 value) noexcept {
 const char* status_name(StatusClass312 value) noexcept {
     switch (value) {
         case StatusClass312::Verified312: return "3.12-verified";
-        case StatusClass312::Derived311: return "3.11-derived";
+        case StatusClass312::DerivedLegacy: return "legacy-derived";
         case StatusClass312::Unresolved312: return "3.12-unresolved";
         case StatusClass312::Count: return "count";
     }
@@ -570,7 +570,8 @@ Vm312Report build_report() noexcept {
         expect(p1->distinct_imm == 48u && p1->distinct_add_regs == 9u);
     }
     expect(kWalkerCount312 == 3u);
-    if (kWalkerCount312 == 3u) {
+    std::size_t walker_count_312 = kWalkerCount312;
+    if (walker_count_312 == 3u) {
         const WalkerRecord312& w0 = kWalkerTable312[0];
         expect(string_equal(w0.run, "trace11") && string_equal(w0.reg, "rsi") && w0.direction == WalkDirection312::Forward);
         expect(w0.in_module_hits == kWalkerTrace11RsiHits && w0.distinct_rvas == kWalkerTrace11RsiDistinctRvas);
@@ -587,9 +588,6 @@ Vm312Report build_report() noexcept {
         expect(string_equal(w2.run, "t12") && string_equal(w2.reg, "r10") && w2.direction == WalkDirection312::Backward);
         expect(w2.negative_steps == kWalkerT12R10Changes && w2.rva_min == kWalkerT12R10EndRva && w2.rva_max == kWalkerT12R10StartRva);
     }
-    expect(kIdentityPrefix16Matches == 0u && kIdentityPrefix24Matches == 0u && kIdentityPrefix32Matches == 0u);
-    expect(kIdentitySameRvaEqual == 0u && kIdentitySameRvaChecked == 17u);
-    expect(kIdentity311ConstantsTested == 7u && kIdentity311ConstantsPresent == 0u);
     expect(kIoUnresolvedAfterUnion + kStaticTraceUnionTargets == kSupersededV31205IoStubs);
     std::uint32_t status_counts[3] = {0u, 0u, 0u};
     for (std::size_t i = 0u; i < kTreeStatusCount312; ++i) {
@@ -601,7 +599,7 @@ Vm312Report build_report() noexcept {
     expect(status_counts[0] > 0u && status_counts[1] > 0u);
     expect(status_counts[3u - 1u] > 0u);
     expect(kTreeStatusCount312 == 24u);
-    expect(status_counts[0] == 18u && status_counts[1] == 3u && status_counts[2] == 3u);
+    expect(status_counts[0] == 17u && status_counts[1] == 3u && status_counts[2] == 4u);
     r.status_rows = static_cast<std::uint32_t>(kTreeStatusCount312);
     r.resolve_checks = static_cast<std::uint32_t>(kResolvedTotal);
     expect(kStubTable312[0].entry_rva == 0x150b1e2u);

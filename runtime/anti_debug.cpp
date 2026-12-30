@@ -2,7 +2,7 @@
 #include "anti_debug.hpp"
 #include <algorithm>
 #include <cstring>
-namespace vmp311 {
+namespace vmp312 {
 namespace antidebug {
 #define DEF_ASCII(name, text)                       \
     const std::uint8_t name[] = text;               \
@@ -490,7 +490,7 @@ const DrModel& dr_model() {
     static const DrModel m = {
         4u, 0x55u, 0xAAu, 0u, kDr6StatusMask, kWow64ContextSize,
         "VMP 3.10.1: aggregate = OR over i in 0..3 of (enabled(i) ? Dr[i] : 0); reject when aggregate != 0 (NtRaiseHardError 0x50000018).",
-        "3.11 inferred to retain the 3.10.1 DR check (A12-09 UNRESOLVED-2). WOW64 CONTEXT has 6 debug-register slots and is 716 bytes; EIP +184, ESP +196."
+        "legacy inference retains the 3.10.1 DR check (A12-09 UNRESOLVED-2). WOW64 CONTEXT has 6 debug-register slots and is 716 bytes; EIP +184, ESP +196."
     };
     return m;
 }

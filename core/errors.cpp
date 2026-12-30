@@ -1,8 +1,8 @@
 #include "errors.hpp"
 #include <cstring>
-namespace vmp311 {
+namespace vmp312 {
 namespace errors {
-const ByteString kStatusStrings[kStatusStringCount] = {
+const ByteString kLegacyStatusStrings[kLegacyStatusStringCount] = {
     { 0xCB1B70u, "BUFFER", "425546464552" },
     { 0xCB1B78u, "Allocating var bytes %d..%d for %s", "416c6c6f636174696e67207661722062797465732025642e2e256420666f72202573" },
     { 0xCB1B9Cu, "Deallocating var bytes %d..%d for %s", "4465616c6c6f636174696e67207661722062797465732025642e2e256420666f72202573" },
@@ -1491,7 +1491,7 @@ const ByteString kStatusStrings[kStatusStringCount] = {
     { 0xCC3FECu, "outs", "6f757473" },
     { 0xCC3FF4u, "wait", "77616974" },
 };
-const ByteString kGuiKeys[kGuiKeyCount] = {
+const ByteString kLegacyGuiKeys[kLegacyGuiKeyCount] = {
     { 0xCC12D8u, "ActivationServerNotSpecified", "41637469766174696f6e5365727665724e6f74537065636966696564" },
     { 0xCC12F8u, "AddFile", "41646446696c65" },
     { 0xCC1300u, "AddFolder", "416464466f6c646572" },
@@ -1652,7 +1652,7 @@ const ByteString kGuiKeys[kGuiKeyCount] = {
     { 0xCC1E24u, "Welcome", "57656c636f6d65" },
     { 0xCC1E2Cu, "Main", "4d61696e" },
 };
-const ByteString kGuiMessages[kGuiMessageCount] = {
+const ByteString kLegacyGuiMessages[kLegacyGuiMessageCount] = {
     { 0xCBF060u, "Activation Server", "41637469766174696f6e20536572766572" },
     { 0xCBF074u, "Activation server not specified", "41637469766174696f6e20736572766572206e6f7420737065636966696564" },
     { 0xCBF098u, "Add File", "4164642046696c65" },
@@ -1824,14 +1824,14 @@ const ByteString kGuiMessages[kGuiMessageCount] = {
     { 0xCC09DCu, "Watermark \"%s\" not found", "57617465726d61726b2022257322206e6f7420666f756e64" },
     { 0xCC09F8u, "Welcome to", "57656c636f6d6520746f" },
 };
-const ByteString kDialogs[kDialogCount] = {
+const ByteString kLegacyDialogs[kLegacyDialogCount] = {
     { 0xA3A0A0u, "A debugger has been found running in your system.\nPlease, unload it from memory and restart your program.", "41 00 20 00 64 00 65 00 62 00 75 00 67 00 67 00 65 00 72 00 20 00 68 00 61 00 73 00 20 00 62 00 65 00 65 00 6e 00 20 00 66 00 6f 00 75 00 6e 00 64 00 20 00 72 00 75 00 6e 00 6e 00 69 00 6e 00 67 00 20 00 69 00 6e 00 20 00 79 00 6f 00 75 00 72 00 20 00 73 00 79 00 73 00 74 00 65 00 6d 00 2e 00 0a 00 50 00 6c 00 65 00 61 00 73 00 65 00 2c 00 20 00 75 00 6e 00 6c 00 6f 00 61 00 64 00 20 00 69 00 74 00 20 00 66 00 72 00 6f 00 6d 00 20 00 6d 00 65 00 6d 00 6f 00 72 00 79 00 20 00 61 00 6e 00 64 00 20 00 72 00 65 00 73 00 74 00 61 00 72 00 74 00 20 00 79 00 6f 00 75 00 72 00 20 00 70 00 72 00 6f 00 67 00 72 00 61 00 6d 00 2e 00 00 00" },
     { 0xA3A178u, "Sorry, this application cannot run under a Virtual Machine.", "53 00 6f 00 72 00 72 00 79 00 2c 00 20 00 74 00 68 00 69 00 73 00 20 00 61 00 70 00 70 00 6c 00 69 00 63 00 61 00 74 00 69 00 6f 00 6e 00 20 00 63 00 61 00 6e 00 6e 00 6f 00 74 00 20 00 72 00 75 00 6e 00 20 00 75 00 6e 00 64 00 65 00 72 00 20 00 61 00 20 00 56 00 69 00 72 00 74 00 75 00 61 00 6c 00 20 00 4d 00 61 00 63 00 68 00 69 00 6e 00 65 00 2e 00 00 00" },
     { 0xA3A1F0u, "File corrupted! This program has been manipulated and maybe\nit's infected by a Virus or cracked. This file won't work anymore.", "46 00 69 00 6c 00 65 00 20 00 63 00 6f 00 72 00 72 00 75 00 70 00 74 00 65 00 64 00 21 00 20 00 54 00 68 00 69 00 73 00 20 00 70 00 72 00 6f 00 67 00 72 00 61 00 6d 00 20 00 68 00 61 00 73 00 20 00 62 00 65 00 65 00 6e 00 20 00 6d 00 61 00 6e 00 69 00 70 00 75 00 6c 00 61 00 74 00 65 00 64 00 20 00 61 00 6e 00 64 00 20 00 6d 00 61 00 79 00 62 00 65 00 0a 00 69 00 74 00 27 00 73 00 20 00 69 00 6e 00 66 00 65 00 63 00 74 00 65 00 64 00 20 00 62 00 79 00 20 00 61 00 20 00 56 00 69 00 72 00 75 00 73 00 20 00 6f 00 72 00 20 00 63 00 72 00 61 00 63 00 6b 00 65 00 64 00 2e 00 20 00 54 00 68 00 69 00 73 00 20 00 66 00 69 00 6c 00 65 00 20 00 77 00 6f 00 6e 00 27 00 74 00 20 00 77 00 6f 00 72 00 6b 00 20 00 61 00 6e 00 79 00 6d 00 6f 00 72 00 65 00 2e 00 00 00" },
     { 0xA3A2F0u, "This code requires valid serial number to run.\nProgram will be terminated.", "54 00 68 00 69 00 73 00 20 00 63 00 6f 00 64 00 65 00 20 00 72 00 65 00 71 00 75 00 69 00 72 00 65 00 73 00 20 00 76 00 61 00 6c 00 69 00 64 00 20 00 73 00 65 00 72 00 69 00 61 00 6c 00 20 00 6e 00 75 00 6d 00 62 00 65 00 72 00 20 00 74 00 6f 00 20 00 72 00 75 00 6e 00 2e 00 0a 00 50 00 72 00 6f 00 67 00 72 00 61 00 6d 00 20 00 77 00 69 00 6c 00 6c 00 20 00 62 00 65 00 20 00 74 00 65 00 72 00 6d 00 69 00 6e 00 61 00 74 00 65 00 64 00 2e 00 00 00" },
     { 0xA3A388u, "This application cannot be executed on this computer.", "54 00 68 00 69 00 73 00 20 00 61 00 70 00 70 00 6c 00 69 00 63 00 61 00 74 00 69 00 6f 00 6e 00 20 00 63 00 61 00 6e 00 6e 00 6f 00 74 00 20 00 62 00 65 00 20 00 65 00 78 00 65 00 63 00 75 00 74 00 65 00 64 00 20 00 6f 00 6e 00 20 00 74 00 68 00 69 00 73 00 20 00 63 00 6f 00 6d 00 70 00 75 00 74 00 65 00 72 00 2e 00 00 00" },
 };
-const ByteString kEmbeddedErrorNames[kEmbeddedErrorNameCount] = {
+const ByteString kLegacyEmbeddedErrorNames[kLegacyEmbeddedErrorNameCount] = {
     { 0xC58DB4u, "E_UNEXPECTED", "45 00 5f 00 55 00 4e 00 45 00 58 00 50 00 45 00 43 00 54 00 45 00 44 00 00 00" },
     { 0xC58DE0u, "E_NOTIMPL", "45 00 5f 00 4e 00 4f 00 54 00 49 00 4d 00 50 00 4c 00 00 00" },
     { 0xC58E04u, "E_OUTOFMEMORY", "45 00 5f 00 4f 00 55 00 54 00 4f 00 46 00 4d 00 45 00 4d 00 4f 00 52 00 59 00 00 00" },
@@ -2423,7 +2423,7 @@ const ByteString kEmbeddedErrorNames[kEmbeddedErrorNameCount] = {
     { 0xC67048u, "SPAPI_E_UNRECOVERABLE_STACK_OVERFLOW", "53 00 50 00 41 00 50 00 49 00 5f 00 45 00 5f 00 55 00 4e 00 52 00 45 00 43 00 4f 00 56 00 45 00 52 00 41 00 42 00 4c 00 45 00 5f 00 53 00 54 00 41 00 43 00 4b 00 5f 00 4f 00 56 00 45 00 52 00 46 00 4c 00 4f 00 57 00 00 00" },
     { 0xC670A8u, "SPAPI_E_ERROR_NOT_INSTALLED", "53 00 50 00 41 00 50 00 49 00 5f 00 45 00 5f 00 45 00 52 00 52 00 4f 00 52 00 5f 00 4e 00 4f 00 54 00 5f 00 49 00 4e 00 53 00 54 00 41 00 4c 00 4c 00 45 00 44 00 00 00" },
 };
-const ByteString kMarkers[kMarkerCount] = {
+const ByteString kLegacyMarkers[kLegacyMarkerCount] = {
     { 0xCC2D18u, "VMProtectIsProtected", "56 4d 50 72 6f 74 65 63 74 49 73 50 72 6f 74 65 63 74 65 64 00" },
     { 0xCC2D30u, "VMProtectIsVirtualMachinePresent", "56 4d 50 72 6f 74 65 63 74 49 73 56 69 72 74 75 61 6c 4d 61 63 68 69 6e 65 50 72 65 73 65 6e 74 00" },
     { 0xCC2D54u, "VMProtectIsDebuggerPresent", "56 4d 50 72 6f 74 65 63 74 49 73 44 65 62 75 67 67 65 72 50 72 65 73 65 6e 74 00" },
@@ -2729,15 +2729,15 @@ const char* filter_name(FilterId id) noexcept {
         if (kExceptionFilters[i].id == id) return kExceptionFilters[i].name;
     return "unknown";
 }
-const ByteString* find_gui_key(std::uint32_t rva) noexcept { return by_rva(kGuiKeys, rva); }
-const ByteString* find_gui_message(std::uint32_t rva) noexcept { return by_rva(kGuiMessages, rva); }
-const ByteString* find_dialog(std::uint32_t rva) noexcept { return by_rva(kDialogs, rva); }
+const ByteString* find_gui_key(std::uint32_t rva) noexcept { return by_rva(kLegacyGuiKeys, rva); }
+const ByteString* find_gui_message(std::uint32_t rva) noexcept { return by_rva(kLegacyGuiMessages, rva); }
+const ByteString* find_dialog(std::uint32_t rva) noexcept { return by_rva(kLegacyDialogs, rva); }
 const ByteString* find_embedded_error_name(std::uint32_t rva) noexcept {
-    return by_rva(kEmbeddedErrorNames, rva);
+    return by_rva(kLegacyEmbeddedErrorNames, rva);
 }
-const ByteString* find_marker(std::uint32_t rva) noexcept { return by_rva(kMarkers, rva); }
+const ByteString* find_marker(std::uint32_t rva) noexcept { return by_rva(kLegacyMarkers, rva); }
 const ByteString* find_any_string(std::uint32_t rva) noexcept {
-    const ByteString* p = by_rva(kStatusStrings, rva);
+    const ByteString* p = by_rva(kLegacyStatusStrings, rva);
     if (p) return p;
     p = find_gui_key(rva);
     if (p) return p;

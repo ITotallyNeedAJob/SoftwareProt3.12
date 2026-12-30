@@ -1,9 +1,9 @@
 #include <string>
-#ifndef VMP311_CORE_STRUCTS_H
-#define VMP311_CORE_STRUCTS_H
+#ifndef VMP312_CORE_STRUCTS_H
+#define VMP312_CORE_STRUCTS_H
 #include <cstddef>
 #include <cstdint>
-namespace vmp311 {
+namespace vmp312 {
 struct MsString {
     unsigned char raw[24];
 };
@@ -108,7 +108,7 @@ static_assert(offsetof(LicenseDate, Month) == 0x02, "LicenseDate.Month");
 #if UINTPTR_MAX == 0xFFFFFFFFu
 static_assert(offsetof(LicenseDate, Day) == 0x03, "LicenseDate.Day");
 #endif
-struct Core311 {
+struct Core312 {
     void*     vptr;
     MsString  project_file_name;
     bool      modified;
@@ -138,60 +138,60 @@ struct Core311 {
     void*     file_manager;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(Core311) == 0x15C, "Core311 size");
+static_assert(sizeof(Core312) == 0x15C, "Core312 size");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, project_file_name) == 0x004, "Core311");
+static_assert(offsetof(Core312, project_file_name) == 0x004, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, input_file) == 0x020, "Core311");
+static_assert(offsetof(Core312, input_file) == 0x020, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, input_file_name) == 0x024, "Core311");
+static_assert(offsetof(Core312, input_file_name) == 0x024, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, options) == 0x03C, "Core311");
+static_assert(offsetof(Core312, options) == 0x03C, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, vm_options) == 0x040, "Core311");
+static_assert(offsetof(Core312, vm_options) == 0x040, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, vm_version) == 0x044, "Core311");
+static_assert(offsetof(Core312, vm_version) == 0x044, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, vm_complexity) == 0x045, "Core311");
+static_assert(offsetof(Core312, vm_complexity) == 0x045, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, vm_instances) == 0x046, "Core311");
+static_assert(offsetof(Core312, vm_instances) == 0x046, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, vm_section_name) == 0x048, "Core311");
+static_assert(offsetof(Core312, vm_section_name) == 0x048, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, template_manager) == 0x060, "Core311");
+static_assert(offsetof(Core312, template_manager) == 0x060, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, output_file_name) == 0x064, "Core311");
+static_assert(offsetof(Core312, output_file_name) == 0x064, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, watermark_name) == 0x07C, "Core311");
+static_assert(offsetof(Core312, watermark_name) == 0x07C, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, messages) == 0x094, "Core311");
+static_assert(offsetof(Core312, messages) == 0x094, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, hwid) == 0x124, "Core311");
+static_assert(offsetof(Core312, hwid) == 0x124, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, license_data_file_name) == 0x13C, "Core311");
+static_assert(offsetof(Core312, license_data_file_name) == 0x13C, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, licensing_manager) == 0x154, "Core311");
+static_assert(offsetof(Core312, licensing_manager) == 0x154, "Core312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(Core311, file_manager) == 0x158, "Core311");
+static_assert(offsetof(Core312, file_manager) == 0x158, "Core312");
 #endif
-struct ProjectTemplate311 {
+struct ProjectTemplate312 {
     void*     vptr;
     void*     owner;
     bool      is_default;
@@ -202,21 +202,21 @@ struct ProjectTemplate311 {
     MsString  messages[5];
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(ProjectTemplate311) == 0xB8, "ProjectTemplate311 size");
+static_assert(sizeof(ProjectTemplate312) == 0xB8, "ProjectTemplate312 size");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProjectTemplate311, options) == 0x0C, "ProjectTemplate311");
+static_assert(offsetof(ProjectTemplate312, options) == 0x0C, "ProjectTemplate312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProjectTemplate311, name) == 0x10, "ProjectTemplate311");
+static_assert(offsetof(ProjectTemplate312, name) == 0x10, "ProjectTemplate312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProjectTemplate311, vm_section_name) == 0x28, "ProjectTemplate311");
+static_assert(offsetof(ProjectTemplate312, vm_section_name) == 0x28, "ProjectTemplate312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProjectTemplate311, messages) == 0x40, "ProjectTemplate311");
+static_assert(offsetof(ProjectTemplate312, messages) == 0x40, "ProjectTemplate312");
 #endif
-struct License311 {
+struct License312 {
     void*        vptr;
     void*        owner;
     LicenseDate  date;
@@ -230,33 +230,33 @@ struct License311 {
     void*        info;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(License311) == 0x8C, "License311 size");
+static_assert(sizeof(License312) == 0x8C, "License312 size");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(License311, date) == 0x08, "License311");
+static_assert(offsetof(License312, date) == 0x08, "License312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(License311, customer_name) == 0x0C, "License311");
+static_assert(offsetof(License312, customer_name) == 0x0C, "License312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(License311, customer_email) == 0x24, "License311");
+static_assert(offsetof(License312, customer_email) == 0x24, "License312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(License311, order_ref) == 0x3C, "License311");
+static_assert(offsetof(License312, order_ref) == 0x3C, "License312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(License311, comments) == 0x54, "License311");
+static_assert(offsetof(License312, comments) == 0x54, "License312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(License311, serial_number) == 0x6C, "License311");
+static_assert(offsetof(License312, serial_number) == 0x6C, "License312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(License311, blocked) == 0x84, "License311");
+static_assert(offsetof(License312, blocked) == 0x84, "License312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(License311, info) == 0x88, "License311");
+static_assert(offsetof(License312, info) == 0x88, "License312");
 #endif
-struct LicenseInfo311 {
+struct LicenseInfo312 {
     std::uint32_t Flags;
     MsString      CustomerName;
     MsString      CustomerEmail;
@@ -268,21 +268,21 @@ struct LicenseInfo311 {
     MsString      UserData;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(LicenseInfo311) == 0x70, "LicenseInfo311 size");
+static_assert(sizeof(LicenseInfo312) == 0x70, "LicenseInfo312 size");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicenseInfo311, CustomerName) == 0x04, "LicenseInfo311");
+static_assert(offsetof(LicenseInfo312, CustomerName) == 0x04, "LicenseInfo312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicenseInfo311, ExpireDate) == 0x34, "LicenseInfo311");
+static_assert(offsetof(LicenseInfo312, ExpireDate) == 0x34, "LicenseInfo312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicenseInfo311, RunningTimeLimit) == 0x50, "LicenseInfo311");
+static_assert(offsetof(LicenseInfo312, RunningTimeLimit) == 0x50, "LicenseInfo312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicenseInfo311, UserData) == 0x58, "LicenseInfo311");
+static_assert(offsetof(LicenseInfo312, UserData) == 0x58, "LicenseInfo312");
 #endif
-struct LicensingManager311 {
+struct LicensingManager312 {
     void*        vptr;
     MsVector     licenses;
     void*        owner;
@@ -298,33 +298,33 @@ struct LicensingManager311 {
     std::uint32_t build_date;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(LicensingManager311) == 0x80, "LicensingManager311 size");
+static_assert(sizeof(LicensingManager312) == 0x80, "LicensingManager312 size");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicensingManager311, licenses) == 0x04, "LicensingManager311");
+static_assert(offsetof(LicensingManager312, licenses) == 0x04, "LicensingManager312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicensingManager311, algorithm) == 0x2C, "LicensingManager311");
+static_assert(offsetof(LicensingManager312, algorithm) == 0x2C, "LicensingManager312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicensingManager311, bits) == 0x30, "LicensingManager311");
+static_assert(offsetof(LicensingManager312, bits) == 0x30, "LicensingManager312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicensingManager311, public_exp) == 0x34, "LicensingManager311");
+static_assert(offsetof(LicensingManager312, public_exp) == 0x34, "LicensingManager312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicensingManager311, private_exp) == 0x40, "LicensingManager311");
+static_assert(offsetof(LicensingManager312, private_exp) == 0x40, "LicensingManager312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicensingManager311, modulus) == 0x4C, "LicensingManager311");
+static_assert(offsetof(LicensingManager312, modulus) == 0x4C, "LicensingManager312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicensingManager311, product_code) == 0x58, "LicensingManager311");
+static_assert(offsetof(LicensingManager312, product_code) == 0x58, "LicensingManager312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(LicensingManager311, activation_server) == 0x64, "LicensingManager311");
+static_assert(offsetof(LicensingManager312, activation_server) == 0x64, "LicensingManager312");
 #endif
-struct Watermark311 {
+struct Watermark312 {
     void*        vptr;
     void*        owner;
     std::size_t  id;
@@ -338,9 +338,9 @@ struct Watermark311 {
     MsVector     pos;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(Watermark311) == 0x68, "Watermark311 (source-derived)");
+static_assert(sizeof(Watermark312) == 0x68, "Watermark312 (source-derived)");
 #endif
-struct FileFolder311 {
+struct FileFolder312 {
     void*        vptr;
     MsVector     subfolders;
     void*        owner;
@@ -348,9 +348,9 @@ struct FileFolder311 {
     std::size_t  entry_offset;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(FileFolder311) == 0x30, "FileFolder311 (source-derived)");
+static_assert(sizeof(FileFolder312) == 0x30, "FileFolder312 (source-derived)");
 #endif
-struct FileFolderList311 {
+struct FileFolderList312 {
     void*        vptr;
     MsVector     subfolders;
     void*        owner;
@@ -359,9 +359,9 @@ struct FileFolderList311 {
     void*        manager;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(FileFolderList311) == 0x34, "FileFolderList311 (source-derived)");
+static_assert(sizeof(FileFolderList312) == 0x34, "FileFolderList312 (source-derived)");
 #endif
-struct InternalFile311 {
+struct InternalFile312 {
     void*               vptr;
     void*               owner;
     MsString            name;
@@ -372,9 +372,9 @@ struct InternalFile311 {
     void*               folder;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(InternalFile311) == 0x4C, "InternalFile311 (source-derived)");
+static_assert(sizeof(InternalFile312) == 0x4C, "InternalFile312 (source-derived)");
 #endif
-struct FileManager311 {
+struct FileManager312 {
     void*        vptr;
     MsVector     files;
     void*        owner;
@@ -383,9 +383,9 @@ struct FileManager311 {
     void*        folder_list;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(sizeof(FileManager311) == 0x1C, "FileManager311 (source-derived)");
+static_assert(sizeof(FileManager312) == 0x1C, "FileManager312 (source-derived)");
 #endif
-struct ProcedureRecordOffsets311 {
+struct ProcedureRecordOffsets312 {
     unsigned char opaque_000_037[0x38];
     std::uint32_t address_low;
     unsigned char opaque_03C_05F[0x24];
@@ -400,25 +400,25 @@ struct ProcedureRecordOffsets311 {
     std::uint32_t parent;
 };
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProcedureRecordOffsets311, address_low) == 0x38, "ProcedureRecordOffsets311");
+static_assert(offsetof(ProcedureRecordOffsets312, address_low) == 0x38, "ProcedureRecordOffsets312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProcedureRecordOffsets311, options_word) == 0x60, "ProcedureRecordOffsets311");
+static_assert(offsetof(ProcedureRecordOffsets312, options_word) == 0x60, "ProcedureRecordOffsets312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProcedureRecordOffsets311, compilation_options) == 0x68, "ProcedureRecordOffsets311");
+static_assert(offsetof(ProcedureRecordOffsets312, compilation_options) == 0x68, "ProcedureRecordOffsets312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProcedureRecordOffsets311, index) == 0x74, "ProcedureRecordOffsets311");
+static_assert(offsetof(ProcedureRecordOffsets312, index) == 0x74, "ProcedureRecordOffsets312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProcedureRecordOffsets311, internal_lock_to_key) == 0x76, "ProcedureRecordOffsets311");
+static_assert(offsetof(ProcedureRecordOffsets312, internal_lock_to_key) == 0x76, "ProcedureRecordOffsets312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProcedureRecordOffsets311, included_in_compilation) == 0x77, "ProcedureRecordOffsets311");
+static_assert(offsetof(ProcedureRecordOffsets312, included_in_compilation) == 0x77, "ProcedureRecordOffsets312");
 #endif
 #if UINTPTR_MAX == 0xFFFFFFFFu
-static_assert(offsetof(ProcedureRecordOffsets311, parent) == 0x7C, "ProcedureRecordOffsets311");
+static_assert(offsetof(ProcedureRecordOffsets312, parent) == 0x7C, "ProcedureRecordOffsets312");
 #endif
 #pragma pack(push, 1)
 struct VmProtectDate {
@@ -504,7 +504,7 @@ static_assert(offsetof(PeSectionHeader, PointerToRawData) == 0x14, "section");
 #if UINTPTR_MAX == 0xFFFFFFFFu
 static_assert(offsetof(PeSectionHeader, Characteristics) == 0x24, "section");
 #endif
-struct MessageTable311 {
+struct MessageTable312 {
     static constexpr std::uint64_t pointer_table_rva = 0x1E06D08u;
     static constexpr std::uint64_t runtime_base      = 0x7C0000u;
     static constexpr std::uint64_t string_rva[MESSAGE_COUNT] = {

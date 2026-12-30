@@ -4,7 +4,7 @@
 #include <array>
 #include <cstring>
 #include <map>
-namespace vmp311 {
+namespace vmp312 {
 namespace x64 {
 namespace {
 std::uint16_t u16(const std::uint8_t* p) noexcept {

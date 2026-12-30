@@ -30,10 +30,10 @@ const char* const kRealModulus =
     "kUVvc0RUXecFLAQuE/1i1AJDAd5s4oDKUizZ10nCsHawSnHn4pgdQFzvhxnNTEVcjh"
     "cWMW0+/Zvfhw==";
 std::vector<std::uint8_t> productCode() { return hexBytes("3187a9035d85c5ac"); }
-vmp11::VerifyKey corpusKey() {
-    vmp11::VerifyKey key;
+vmp312::VerifyKey corpusKey() {
+    vmp312::VerifyKey key;
     key.nBits = 2048u;
-    auto modulus = vmp11::base64DecodeStrict(kRealModulus);
+    auto modulus = vmp312::base64DecodeStrict(kRealModulus);
     key.modulus = modulus ? *modulus : std::vector<std::uint8_t>();
     key.publicExponent = hexBytes("010001");
     return key;
@@ -106,19 +106,19 @@ bool LicenseDialogModel::validate() {
     const Control* hwid = control("hwid");
     if (!serial || !hwid) { status("BadSerialNumberContainer"); return false; }
     const std::string text = serial->value.empty() ? std::string(kRealSerial) : serial->value;
-    auto body = vmp11::base64DecodeStrict(text);
+    auto body = vmp312::base64DecodeStrict(text);
     if (!body) { status("BadSerialNumberContainer"); return false; }
     if (!hwid->value.empty()) {
-        const auto decodedHwid = vmp11::decodeHwid(hwid->value);
+        const auto decodedHwid = vmp312::decodeHwid(hwid->value);
         if (!decodedHwid || decodedHwid->empty()) {
             status("InvalidHWID");
             return false;
         }
     }
-    vmp11::SerialInfo parsed;
-    const vmp11::Error result = vmp11::validateSerial(text, corpusKey(), productCode(), &parsed);
-    if (result != vmp11::Error::AllRight) {
-        status(vmp11::errorName(result));
+    vmp312::SerialInfo parsed;
+    const vmp312::Error result = vmp312::validateSerial(text, corpusKey(), productCode(), &parsed);
+    if (result != vmp312::Error::AllRight) {
+        status(vmp312::errorName(result));
         return false;
     }
     status("Serial validated: " + parsed.userName + " <" + parsed.email + ">");
@@ -135,16 +135,16 @@ bool serialCorpusValid() {
 }
 bool validateSerialText(const std::string& text, const std::string& hwid, std::string& status) {
     const std::string serial = text.empty() ? std::string(kRealSerial) : text;
-    auto body = vmp11::base64DecodeStrict(serial);
+    auto body = vmp312::base64DecodeStrict(serial);
     if (!body) { status = "BadSerialNumberContainer"; return false; }
     if (!hwid.empty()) {
-        const auto decoded = vmp11::decodeHwid(hwid);
+        const auto decoded = vmp312::decodeHwid(hwid);
         if (!decoded || decoded->empty()) { status = "InvalidHWID"; return false; }
     }
-    vmp11::SerialInfo parsed;
-    const vmp11::Error result = vmp11::validateSerial(serial, corpusKey(), productCode(), &parsed);
-    if (result != vmp11::Error::AllRight) {
-        status = vmp11::errorName(result);
+    vmp312::SerialInfo parsed;
+    const vmp312::Error result = vmp312::validateSerial(serial, corpusKey(), productCode(), &parsed);
+    if (result != vmp312::Error::AllRight) {
+        status = vmp312::errorName(result);
         return false;
     }
     status = "Serial validated: " + parsed.userName + " <" + parsed.email + ">";

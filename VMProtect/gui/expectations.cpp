@@ -575,7 +575,7 @@ const MsgId messageIds[285] = {
 {284u,0x00ED99BCu,"Yes"},
 };
 const OptRow options[148] = {
-{"F001","App identity","Installer","AppName/AppVerName/AppVersion","VMProtect Demo / VMProtect Demo v 3.11 / 3.11","Installer","p02:F001 / install_script.iss:6-9"},
+{"F001","App identity","Installer","AppName/AppVerName/AppVersion","VMProtect Demo / VMProtect Demo v 3.12 / 3.12","Installer","p02:F001 / install_script.iss:6-9"},
 {"F002","Publisher identity","Installer","AppId/Publisher/URLs","VMProtect Demo / VMProtect Software / vmpsoft.com","Installer","p02:F002 / install_script.iss:8,10-13"},
 {"F003","DefaultDirName","Installer","DefaultDirName","{pf}\\\\VMProtect Demo","Installer","p02:F003 / install_script.iss:14"},
 {"F004","ArchitecturesInstallIn64BitMode","Installer","ArchitecturesInstallIn64BitMode","x64","Installer","p02:F004 / install_script.iss:18"},

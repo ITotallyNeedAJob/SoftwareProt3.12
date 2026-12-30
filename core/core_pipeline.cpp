@@ -11,7 +11,7 @@
 #include <iostream>
 #include <random>
 #include <sstream>
-namespace vmp11 {
+namespace vmp312 {
 static char path_sep() { return '\\'; }
 static std::string ExtractFilePath(const std::string &p) {
     size_t s = p.find_last_of("\\/");

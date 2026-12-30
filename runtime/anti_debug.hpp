@@ -1,11 +1,11 @@
-#ifndef VMP311_ANTI_DEBUG_HPP
-#define VMP311_ANTI_DEBUG_HPP
+#ifndef VMP312_ANTI_DEBUG_HPP
+#define VMP312_ANTI_DEBUG_HPP
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace antidebug {
 constexpr std::uint32_t kRuntimeBase     = 0x007C0000u;
 constexpr std::uint32_t kOriginalBase    = 0x00400000u;

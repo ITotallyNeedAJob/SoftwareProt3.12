@@ -1,11 +1,11 @@
-#ifndef VMP311_OS_LAYER_HPP
-#define VMP311_OS_LAYER_HPP
+#ifndef VMP312_OS_LAYER_HPP
+#define VMP312_OS_LAYER_HPP
 #include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace os_layer {
 constexpr std::uint32_t kImageSize          = 0x05848000u;
 constexpr std::uint32_t kRuntimeBase        = 0x007C0000u;

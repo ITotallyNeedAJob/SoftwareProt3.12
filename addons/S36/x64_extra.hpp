@@ -1,8 +1,8 @@
-#ifndef VMP311_X64_EXTRA_HPP
-#define VMP311_X64_EXTRA_HPP
+#ifndef VMP312_X64_EXTRA_HPP
+#define VMP312_X64_EXTRA_HPP
 #include <cstddef>
 #include <cstdint>
-namespace vmp311 {
+namespace vmp312 {
 namespace x64 {
 namespace extra {
 enum class Op : std::uint8_t { None = 0u, Swapgs, Sysret, Pushfq, ShadowStore, Ret, TailCall, SlotTable };

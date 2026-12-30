@@ -22,7 +22,7 @@ enum class ObservedRun312 : std::uint8_t {
     Exp2 = 0u, R01Both = 1u, R03QadMsvc = 2u, R02IoMsvc = 3u,
     R04IoLismsvc = 4u, R05IoScevents = 5u, R07IoLicnet = 6u, TIoA = 7u, Count = 8u
 };
-enum class StatusClass312 : std::uint8_t { Verified312 = 0u, Derived311 = 1u, Unresolved312 = 2u, Count = 3u };
+enum class StatusClass312 : std::uint8_t { Verified312 = 0u, DerivedLegacy = 1u, Unresolved312 = 2u, Count = 3u };
 enum class WalkDirection312 : std::uint8_t { Forward = 0u, Backward = 1u };
 struct StubRecord312 {
     std::uint32_t entry_rva;
@@ -323,13 +323,6 @@ inline constexpr std::uint32_t kWalkerT12R10SeqStart = 1u;
 inline constexpr std::uint32_t kWalkerT12R10SeqEnd = 54u;
 inline constexpr std::uint32_t kWalkerT12R10StartRva = 0x204f771u;
 inline constexpr std::uint32_t kWalkerT12R10EndRva = 0x204f389u;
-inline constexpr std::size_t kIdentityPrefix16Matches = 0u;
-inline constexpr std::size_t kIdentityPrefix24Matches = 0u;
-inline constexpr std::size_t kIdentityPrefix32Matches = 0u;
-inline constexpr std::size_t kIdentitySameRvaEqual = 0u;
-inline constexpr std::size_t kIdentitySameRvaChecked = 17u;
-inline constexpr std::size_t kIdentity311ConstantsTested = 7u;
-inline constexpr std::size_t kIdentity311ConstantsPresent = 0u;
 extern const StubRecord312 kStubTable312[kStubTotal];
 extern const char kStubHexBlob312[];
 extern const std::size_t kStubHexBlobLen312;

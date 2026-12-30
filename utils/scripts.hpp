@@ -150,6 +150,6 @@ std::string expand_environment_variables(
     const std::vector<std::pair<std::string, std::string>>& env);
 const char* script_error_prefix() noexcept;
 }
-namespace vmp311 {
+namespace vmp312 {
 namespace scripts = ::vmpclone;
 }

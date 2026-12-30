@@ -7,11 +7,11 @@
 #include <vector>
 namespace s41 {
 struct LicenseEntryExt {
-    vmp11::LicenseEntry base;
+    vmp312::LicenseEntry base;
     std::string comments;
 };
 struct ConfigExt {
-    vmp11::LicenseManagerConfig base;
+    vmp312::LicenseManagerConfig base;
     std::string activationServer;
     std::string licenseDataFileName;
     std::string hwid;
@@ -19,7 +19,7 @@ struct ConfigExt {
 };
 std::optional<std::string> attrOf(std::string_view tag, std::string_view name);
 ConfigExt parseExt(std::string_view xml);
-std::string makeProductParams(const vmp11::ProductInfo& product);
-std::optional<vmp11::ProductInfo> parseProductParams(std::string_view text);
+std::string makeProductParams(const vmp312::ProductInfo& product);
+std::optional<vmp312::ProductInfo> parseProductParams(std::string_view text);
 }
 #endif

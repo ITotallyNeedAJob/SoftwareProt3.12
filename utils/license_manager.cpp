@@ -1,7 +1,7 @@
 #include <string>
 #include "license_common.hpp"
 #include <iostream>
-namespace vmp11 {
+namespace vmp312 {
 int runSelftest(std::ostream& out) {
     int failures = 0;
     const auto check = [&](bool ok, const char* what) {

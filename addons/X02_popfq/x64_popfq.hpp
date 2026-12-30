@@ -1,9 +1,9 @@
-#ifndef VMP311_X64_POPFQ_HPP
-#define VMP311_X64_POPFQ_HPP
+#ifndef VMP312_X64_POPFQ_HPP
+#define VMP312_X64_POPFQ_HPP
 #include <array>
 #include <cstddef>
 #include <cstdint>
-namespace vmp311 {
+namespace vmp312 {
 namespace x64 {
 constexpr std::size_t kConPopfqEvidenceBytes = 96u;
 constexpr std::size_t kGuiPopfqEvidenceBytes = 32u;

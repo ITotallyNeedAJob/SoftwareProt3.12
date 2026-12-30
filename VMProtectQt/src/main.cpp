@@ -8,6 +8,8 @@
 #include <QString>
 #include <cstdio>
 #include "MainWindow.h"
+#include "theme_win.h"
+#include "vmp_core_targets.h"
 #include "messages_data.hpp"
 #include "selftest.h"
 int main(int argc, char **argv)
@@ -16,12 +18,12 @@ int main(int argc, char **argv)
     app.setApplicationName(QStringLiteral("VMProtect Ultimate"));
     app.setApplicationVersion(QStringLiteral("3.12.0"));
     app.setOrganizationName(QStringLiteral("VMProtect Software"));
-    QFile styleFile(QStringLiteral(":/light.qss"));
-    if (styleFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        app.setStyleSheet(QString::fromUtf8(styleFile.readAll()));
-    }
+    const bool dark = vmpSystemPrefersDark();
+    VmpSettings::instance().setSystemDark(dark);
+    app.setStyleSheet(vmpThemeStyleSheet(dark));
     MainWindow window;
     window.show();
+    vmpApplyTitleBarTheme(&window, dark);
     const QByteArray openProject = qgetenv("V312_F2_OPEN");
     if (!openProject.isEmpty())
         window.loadFile(QString::fromLocal8Bit(openProject.constData()));
@@ -37,6 +39,7 @@ int main(int argc, char **argv)
     out << "qrc_dark_qss=" << (QFile::exists(QStringLiteral(":/dark.qss")) ? 1 : 0) << "\n";
     out << "qrc_light_qss=" << (QFile::exists(QStringLiteral(":/light.qss")) ? 1 : 0) << "\n";
     out << "qrc_logo_png=" << (QFile::exists(QStringLiteral(":/images/logo.png")) ? 1 : 0) << "\n";
+    out << "theme_dark=" << (dark ? 1 : 0) << "\n";
     out << "window_title=" << window.windowTitle() << "\n";
     out << "window_visible=" << (window.isVisible() ? 1 : 0) << "\n";
     out << "window_size=" << window.width() << "x" << window.height() << "\n";

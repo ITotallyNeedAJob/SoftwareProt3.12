@@ -1,10 +1,10 @@
-#ifndef VMP311_X64_LAYER_HPP
-#define VMP311_X64_LAYER_HPP
+#ifndef VMP312_X64_LAYER_HPP
+#define VMP312_X64_LAYER_HPP
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace x64 {
 enum class Arch : std::uint8_t { X86 = 0u, X64 = 1u };
 constexpr std::uint32_t kPeSignature       = 0x00004550u;

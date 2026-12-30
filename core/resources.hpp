@@ -1,10 +1,10 @@
-#ifndef VMP311_RESOURCES_HPP
-#define VMP311_RESOURCES_HPP
+#ifndef VMP312_RESOURCES_HPP
+#define VMP312_RESOURCES_HPP
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace resources {
 enum class Confidence : unsigned {
     Observed = 0u,

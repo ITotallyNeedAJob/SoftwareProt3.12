@@ -1,10 +1,10 @@
-#ifndef VMP311_RUNTIME_LOADER_HPP
-#define VMP311_RUNTIME_LOADER_HPP
+#ifndef VMP312_RUNTIME_LOADER_HPP
+#define VMP312_RUNTIME_LOADER_HPP
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace loader {
 constexpr std::uint32_t kImageSize            = 0x05848000u;
 constexpr std::uint32_t kOriginalImageBase    = 0x00400000u;

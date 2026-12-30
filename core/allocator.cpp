@@ -3,7 +3,7 @@
 #include <cstring>
 #include <limits>
 #include <utility>
-namespace vmp311 {
+namespace vmp312 {
 namespace allocator {
 #include "evidence_byte_arrays.inc"
 #include "guard_region_bands.inc"

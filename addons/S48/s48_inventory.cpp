@@ -1,6 +1,6 @@
 #include "s48_inventory.hpp"
 #include <cstring>
-namespace vmp311 {
+namespace vmp312 {
 namespace s48 {
 namespace {
 #include "ev_gen.inc"

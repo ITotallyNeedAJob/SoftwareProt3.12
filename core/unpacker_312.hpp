@@ -3,7 +3,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311::unpack312 {
+namespace vmp312::unpack312 {
 inline constexpr std::uint32_t kDictSize = 0x01000000u;
 inline constexpr unsigned kLc = 3u;
 inline constexpr unsigned kLp = 0u;

@@ -1,11 +1,11 @@
-#ifndef VMP311_INTEGRITY_HPP
-#define VMP311_INTEGRITY_HPP
+#ifndef VMP312_INTEGRITY_HPP
+#define VMP312_INTEGRITY_HPP
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace integrity {
 constexpr std::uint32_t kRuntimeBase      = 0x007C0000u;
 constexpr std::uint32_t kOriginalBase     = 0x00400000u;

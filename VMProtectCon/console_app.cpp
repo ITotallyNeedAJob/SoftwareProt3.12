@@ -1580,7 +1580,7 @@ int vmp_con_run_selftest() {
     return failures;
 }
 int vmp_con_selftest_checks() { return checks; }
-#ifndef VMP311_NO_MAIN
+#ifndef VMP312_NO_MAIN
 int main() {
     vmp_con_run_selftest();
     std::cout << "r020 console_app selftest: " << vmp_con_selftest_checks()

@@ -2,9 +2,9 @@
 #include <cstdio>
 #include <cstring>
 #include <string>
-using namespace vmp311::errors;
+using namespace vmp312::errors;
 namespace {
-const std::uint32_t kExpectedRvas[kEmbeddedErrorNameCount] = {
+const std::uint32_t kExpectedRvas[kLegacyEmbeddedErrorNameCount] = {
     0x00C58D4Cu, 0x00C58D80u, 0x00C58DB4u, 0x00C58DE0u, 0x00C58E04u, 0x00C58E30u, 0x00C58E5Cu, 0x00C58E88u,
     0x00C58EACu, 0x00C58ED0u, 0x00C58EF0u, 0x00C58F10u, 0x00C58F40u, 0x00C58F64u, 0x00C58F90u, 0x00C58FD8u,
     0x00C59020u, 0x00C5905Cu, 0x00C59098u, 0x00C590F0u, 0x00C59140u, 0x00C59198u, 0x00C591E0u, 0x00C59238u,
@@ -154,8 +154,8 @@ std::string decode_hex(const char* s) {
     return out;
 }
 void check_bijection() {
-    for (std::size_t i = 0; i < kEmbeddedErrorNameCount; ++i) {
-        const ByteString& row = kEmbeddedErrorNames[i];
+    for (std::size_t i = 0; i < kLegacyEmbeddedErrorNameCount; ++i) {
+        const ByteString& row = kLegacyEmbeddedErrorNames[i];
         check(row.rva == kExpectedRvas[i], "record RVA order");
         check(row.text != nullptr && row.text[0] != 0, "record text");
         check(row.bytes != nullptr && row.bytes[0] != 0, "record bytes");
@@ -166,16 +166,16 @@ void check_bijection() {
         check(raw == enc, "record byte evidence");
         check(find_embedded_error_name(row.rva) == &row, "rva to record");
         check(std::strcmp(embedded_error_name(row.rva), row.text) == 0, "rva to name");
-        if (i > 0) check(kEmbeddedErrorNames[i - 1].rva < row.rva, "ascending RVAs");
+        if (i > 0) check(kLegacyEmbeddedErrorNames[i - 1].rva < row.rva, "ascending RVAs");
         for (std::size_t j = 0; j < i; ++j) {
-            check(kEmbeddedErrorNames[j].rva != row.rva, "duplicate RVA");
-            check(std::strcmp(kEmbeddedErrorNames[j].text, row.text) != 0, "duplicate name");
+            check(kLegacyEmbeddedErrorNames[j].rva != row.rva, "duplicate RVA");
+            check(std::strcmp(kLegacyEmbeddedErrorNames[j].text, row.text) != 0, "duplicate name");
         }
     }
-    for (std::size_t i = 0; i < kEmbeddedErrorNameCount; ++i) {
+    for (std::size_t i = 0; i < kLegacyEmbeddedErrorNameCount; ++i) {
         bool found = false;
-        for (std::size_t j = 0; j < kEmbeddedErrorNameCount; ++j)
-            if (kEmbeddedErrorNames[j].rva == kExpectedRvas[i]) found = true;
+        for (std::size_t j = 0; j < kLegacyEmbeddedErrorNameCount; ++j)
+            if (kLegacyEmbeddedErrorNames[j].rva == kExpectedRvas[i]) found = true;
         check(found, "expected RVA covered");
     }
 }
@@ -195,11 +195,11 @@ void check_known_recovered() {
 }
 }
 int main() {
-    using namespace vmp311::errors;
-    static_assert(kEmbeddedErrorNameCount == 978u, "error-name count");
+    using namespace vmp312::errors;
+    static_assert(kLegacyEmbeddedErrorNameCount == 978u, "error-name count");
     check_bijection();
     check_known_recovered();
     if (g_failures == 0) std::printf("s47 OK: %u error-name records\n",
-                                    static_cast<unsigned>(kEmbeddedErrorNameCount));
+                                    static_cast<unsigned>(kLegacyEmbeddedErrorNameCount));
     return g_failures;
 }

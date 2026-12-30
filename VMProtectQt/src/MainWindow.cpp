@@ -6,6 +6,8 @@
 #include <wincrypt.h>
 #endif
 #include "MainWindow.h"
+#include "theme_win.h"
+#include "vmp_core_targets.h"
 #include "AboutDialog.h"
 #include "SettingsDialog.h"
 #include "StackDecoder.h"
@@ -102,7 +104,7 @@ MainWindow::MainWindow(QWidget *parent)
     }
     statusBar()->showMessage(QStringLiteral("Ready | messages: %1 | images: %2 | stylesheets: 2")
                              .arg(m_messageCount).arg(m_imageCount));
-    applyTheme(false);
+    applyTheme(VmpSettings::instance().systemDark());
     if (m_log) {
         m_log->appendPlainText(QStringLiteral("Message table entries: %1").arg(m_messageCount));
         m_log->appendPlainText(QStringLiteral("qrc image resources: %1").arg(m_imageCount));
@@ -275,10 +277,10 @@ int MainWindow::imageResourceCount() const
 }
 void MainWindow::applyTheme(bool dark)
 {
-    QFile styleFile(dark ? QStringLiteral(":/dark.qss") : QStringLiteral(":/light.qss"));
-    if (styleFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        setStyleSheet(QString::fromUtf8(styleFile.readAll()));
-    }
+    const QString sheet = vmpThemeStyleSheet(dark);
+    if (!sheet.isEmpty())
+        setStyleSheet(sheet);
+    vmpApplyTitleBarTheme(this, dark);
 }
 MainWindow::~MainWindow()
 {

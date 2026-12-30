@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace section_rng {
 constexpr std::uint8_t  kCharLo  = 0x21;
 constexpr std::uint8_t  kCharHi  = 0x7e;

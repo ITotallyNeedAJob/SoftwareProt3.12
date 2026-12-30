@@ -148,22 +148,22 @@ Report run(const std::string& slotDir) {
             add(r, "XML-010", "xml", pr.project.protection.vmCodeSectionName, pr2.project.protection.vmCodeSectionName, "round-trip VMCodeSectionName", pr.project.protection.vmCodeSectionName == pr2.project.protection.vmCodeSectionName);
         }
     }
-    add(r, "LIC-000", "license", "ALL_RIGHT", vmp11::errorName(vmp11::Error::AllRight), "r010 license_manager.cpp errorName", std::string(vmp11::errorName(vmp11::Error::AllRight)) == "ALL_RIGHT");
-    std::uint32_t date = vmp11::makeDate(2026, 11, 24);
-    vmp11::Date ud = vmp11::unpackDate(date);
+    add(r, "LIC-000", "license", "ALL_RIGHT", vmp312::errorName(vmp312::Error::AllRight), "r010 license_manager.cpp errorName", std::string(vmp312::errorName(vmp312::Error::AllRight)) == "ALL_RIGHT");
+    std::uint32_t date = vmp312::makeDate(2026, 11, 24);
+    vmp312::Date ud = vmp312::unpackDate(date);
     add(r, "LIC-001", "license", "2026-11-24", std::to_string(ud.year) + "-" + std::to_string((int)ud.month) + "-" + std::to_string((int)ud.day), "r010 makeDate/unpackDate", ud.year == 2026 && ud.month == 11 && ud.day == 24);
     std::vector<std::uint8_t> src{1, 2, 3, 4, 5};
-    std::string b64 = vmp11::base64Encode(src, false);
-    auto dec = vmp11::base64Decode(b64);
+    std::string b64 = vmp312::base64Encode(src, false);
+    auto dec = vmp312::base64Decode(b64);
     add(r, "LIC-002", "license", "AQIDBAU=", b64, "r010 base64Encode", b64 == "AQIDBAU=");
     add(r, "LIC-003", "license", "5", std::to_string(dec.size()), "r010 base64Decode round trip", dec == src);
-    auto hw = vmp11::decodeHwid("AQIDBA==");
+    auto hw = vmp312::decodeHwid("AQIDBA==");
     add(r, "LIC-004", "license", "4", std::to_string(hw ? hw->size() : 0), "r010 decodeHwid", hw && hw->size() == 4);
-    auto flags = vmp11::decodeStateFlags(vmp11::SERIAL_STATE_FLAG_CORRUPTED);
+    auto flags = vmp312::decodeStateFlags(vmp312::SERIAL_STATE_FLAG_CORRUPTED);
     add(r, "LIC-005", "license", "nonempty", flags.empty() ? "" : flags[0], "r010 decodeStateFlags", !flags.empty());
-    add(r, "LIC-006", "license", "40", std::to_string(vmp11::sha1Hex(src).size()), "r010 sha1Hex", vmp11::sha1Hex(src).size() == 40);
-    add(r, "LIC-007", "license", "4", std::to_string(vmp11::serialChecksum(src).size()), "r010 serialChecksum", vmp11::serialChecksum(src).size() == 4);
-    add(r, "LIC-008", "license", "nonempty", val(vmp11::activationStatusName(vmp11::ActivationStatus::Ok)), "r010 activationStatusName", !val(vmp11::activationStatusName(vmp11::ActivationStatus::Ok)).empty());
+    add(r, "LIC-006", "license", "40", std::to_string(vmp312::sha1Hex(src).size()), "r010 sha1Hex", vmp312::sha1Hex(src).size() == 40);
+    add(r, "LIC-007", "license", "4", std::to_string(vmp312::serialChecksum(src).size()), "r010 serialChecksum", vmp312::serialChecksum(src).size() == 4);
+    add(r, "LIC-008", "license", "nonempty", val(vmp312::activationStatusName(vmp312::ActivationStatus::Ok)), "r010 activationStatusName", !val(vmp312::activationStatusName(vmp312::ActivationStatus::Ok)).empty());
     return r;
 }
 std::string toText(const Report& report) {

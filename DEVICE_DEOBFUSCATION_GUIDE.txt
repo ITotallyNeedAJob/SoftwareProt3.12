@@ -1,142 +1,119 @@
-HOW TO DEVIRTUALIZE VMPROTECT 3.11 — A FIELD GUIDE
+HOW TO DEVIRTUALIZE VMPROTECT 3.12 - A FIELD GUIDE
 Written from a real reconstruction project. Read this before you touch a binary.
-
-0. WHAT "DEVOIRTUALIZATION" ACTUALLY MEANS
+0. WHAT "DEVIRTUALIZATION" ACTUALLY MEANS
 You will NOT recover the vendor's original .cc files. A compiled binary contains
 equivalent logic, never the author's source. Nobody recovers that from bytes.
 What you CAN recover: readable C++ that behaves like the observed program, with
 byte-run evidence for each function, plus the transient values the binary
 consumes at runtime. Call it a reconstruction. If you call it "original source,"
 someone will compile it and disprove you in ten minutes.
-
 1. KNOW WHAT YOU ARE LOOKING AT
-VMProtect 3.11 has two separate puzzles:
-  (a) The PROTECTOR ENGINE — the tool that builds protected files (Qt GUI,
-      console app, core pipeline, mutation, VM compiler, packer, license).
-  (b) The PROTECTED OUTPUT — a target program whose selected functions were
-      turned into VM bytecode and reinterpreted at runtime.
-People confuse these constantly. Reconstructing the engine does NOT give you a
-tool that unwraps arbitrary protected files. Devirtualizing a target does NOT
-give you the protector's source. Decide which one you want before starting.
-
-2. THE ENGINE IS HYBRID, NOT A 256-ENTRY TABLE
-The self-protected 3.11 runtime does not use a classic flat opcode table. It
-uses a threaded dispatcher with a byte selector window plus roughly 100
-per-site addends. The 256-entry tables that DO exist are in OUTPUT artifacts
-(built protected files), one per build. We found 33 fully verified such tables
-in one corpus. Do not spend weeks looking for the protector's own table in its
-own binary — it isn't there. Trap the live dispatch instead.
-
-3. THE DISPATCH IDIOM THAT ACTUALLY FIRES
-Our first capture campaign failed for weeks because we trapped the wrong
-instruction. We watched the byte-strided form at RVA 0x44EF065/074
-([TBL+S-0x20]). It never fired. The real dword-indexed idiom is:
-    lea edi, [table_base]
-    add edi, dword ptr [edi + edx*4]
-    jmp ...
-In our build the trap landed at RVA 0x4E485 with table VA 0x45286c, and the
-output dispatcher at RVA 0x40CD2. Search for the byte pattern `8d3d` + `033c97`
-rather than trusting a guessed RVA. Byte-pattern search across the image beat
-every hardcoded address we tried.
-
-4. CAPTURE RIGS, IN ORDER OF USEFULNESS
-- VEH + hardware debug registers: fast, but VMProtect's anti-debug modal kills
-  it if you arm during startup. Inject AFTER the GUI window exists, spoof
-  NtSetInformationThread(0x11), forward first-chance exceptions.
-- Frida Stalker: different mechanism, survives the anti-debug modal when
-  attached after window. Got 2,081,957 hits at the output dispatcher and the
-  full 256/256 table for us. Prefer this over VEH for live work.
-- Unicorn emulation: only with FAITHFUL TEB/PEB pages. Our WER minidumps
-  contained real TEB pages and a PEB with ImageBaseAddress; synthetic ones
-  faulted. 217 runs with synthetic state produced zero table hits.
-- angr symbolic execution: useful for reaching sites a concrete emulator
-  cannot, but expect path explosion; bound steps and constrain to image VAs.
-- DynamoRIO / ETW: genuinely different mechanisms. Try them before giving up.
-- Kernel drivers: powerful but do not use them on a machine that cannot
-  tolerate a crash. We abandoned that route by user order. There is no shame
-  in stopping a technique that risks the hardware.
-
-5. THE TRANSIENT VALUES — WHAT IS ACTUALLY MISSING
-Some values exist for microseconds and are never written to disk:
-  - EDI_0, EBX_0, table VA at VM entry
-  - FACE constants (RC5_P/Q, CRC salt), runtime string keys
-  - per-build seeds for section names, mutation junk, watermarks, serial padding
-We recovered the FORMULAS that consume all of these. We did NOT recover most
-of the VALUES. Accept that boundary and print it in your tool's status line.
-Never substitute a default constant and call it recovered — blind auditors
-catch that immediately, and they are right to.
-
-6. XUT IS NOT A SIMPLE XOR
-The packed payload is raw LZMA1 streams (lc=3, lp=0, pb=2, dict=16MB, EOS
-markers). We initially recovered a 47 MB keystream by live capture, then later
-reduced it to a 25-byte formula:
-  K[i] = disk[stream_off+5+i] XOR LZMA_decompress(disk[stream_off:])[i]
-with per-section stream offsets and props bytes. The lesson: a captured blob
-is a starting point, not the answer. Ask whether it is GENERATED and find the
-generator. Fourteen PRNG hypotheses failed before the structural answer won.
-
-7. PER-BUILD SEEDS ARE OFTEN NOT IN THE FILE
-Section names come from the MSVC LCG (state = state*0x343FD+0x269EC3,
-rand = (state>>16)&0x7fff) seeded by GetTickCount(). The GENERATOR and a full
-32-bit seed inverter are easy. The actual tick value is not stored anywhere.
-Full 2^32 sweeps, Z3, 20M Mersenne Twister seeds — all zero hits. If you need
-the exact seed, run the protector yourself with a controlled clock (hook
-GetTickCount on a COPY of the binary) and observe the output: forward
-experiments beat inverse searches when the seed was never persisted.
-
-8. LICENSE CRYPTO IS EASIER THAN IT LOOKS
-We recovered the GUI RSA public key (e=65537, 2048-bit n) from the binary and
-verified it against two real issued serials. License validation is a state
-machine over HWID, product, date and flags. Get one real serial and you have a
-ground-truth vector for the whole engine. Do not invent keys — the blind
-auditor will check them against real serials.
-
-9. BUILD A DEOBFUSCATOR AS A PIPELLE, NOT A SCRIPT
-Working order:
-  unpack (XUT formula) -> extract table (idiom+structural, fail closed)
-  -> walk bytecode heads (operand lengths 1/2/3/5) -> resolve handler
-  -> lift with recovered kernel semantics -> emit IR -> structure C.
-Every stage must fail closed. If a table is missing, print "no table supplied"
-and exit nonzero. If a handler has no proven semantics, emit VM_UNRESOLVED.
-A deobfuscator that guesses is worse than one that stops.
-
-10. MEASURE FIDELITY AGAINST EXTERNAL EVIDENCE
-Our first fidelity score was 4639/4639 but nearly half the checks compared a
-value to itself. A blind auditor caught it. We rebuilt the harness so expected
-data lived in separate translation units from actual data, then deliberately
-perturbed one value: the score dropped to 2345/2346. That proved the score was
-real. Always include a negative control. If you cannot perturb it and see a
-failure, your score is theater.
-
-11. THE BLIND AUDIT LOOP IS THE WHOLE METHOD
-Fifteen rounds of this: one agent builds, a DIFFERENT agent with zero context
-audits the artifact from bytes, then the builder fixes. It caught an invented
-XOR "protection," fake success messages, self-referential tests, a broken CLI
-flag, a missing-run console main, a shifted argv, and a zip with a wrapper
-folder. You cannot audit your own work. Spawn a fresh agent with no context and
-tell it to trust nothing but executions.
-
-12. TOOLS WE ACTUALLY USED
-Capstone (byte disassembly), Unicorn 2.x (CPU emulation with captured pages),
-angr (symbolic execution), Frida + Stalker (live DBI), VEH/DR rigs built in
-C++, DynamoRIO-style instrumentation, ETW/wpr/logman, WinDbg/WER minidumps,
-Z3 (constraint solving), 7-Zip (AES archive), hashcat/john + rockyou (archive
-password — it was `1`), CMake + MinGW g++ 16.2.0 with
--std=c++17 -Wall -Wextra -Werror -O2, MSVC cl.exe for the .vcxproj path,
-Python for corpus scanning, and a custom oracle scored against external bytes.
-
-13. WHAT WE COULD NOT GET, AND WHY
-- Original 3.11 source: does not exist publicly. Only the 3.5.1 leak (password
-  `1`) exists, and it is a different version — never present it as 3.11.
-- Per-build seeds, FACE keys, string keys, entry registers: not persisted.
-- DR check: 0/12 confirmed on 3.11; the check was inferred from 3.10.1.
-- Anti-VM: 9 of 10 located sites were embedded-opcode false positives, the
-  tenth was a CPUID SSE2 probe. There was no anti-VM secret.
-- MiniDumpFixer: 949MB scanned, zero needles — not in the 3.11 corpus.
-Name these in your artifact. Do not fill them with plausible numbers.
-
-14. FINAL ADVICE
-Build in isolated slots, never overwrite a working artifact with an unproven
-one. Keep every claim evidence-backed. Prefer a lower honest score to a higher
-fake one. When an auditor says FIX REQUIRED, fix the cause, not the message.
-And when you are done, say plainly what the artifact is and what it is not.
+VMProtect 3.12 has two separate puzzles:
+  (a) The PROTECTOR ENGINE - the x64 tool that builds protected files (Qt 5.6
+      GUI, console app, core pipeline, mutation, VM compiler, packer, license).
+  (b) The PROTECTED OUTPUT - a target program whose selected functions were
+      turned into VM bytecode and reinterpreted at runtime. Outputs are still
+      built with the classic 2 x 256-entry table dispatch.
+Reconstructing the engine does NOT give you a tool that unwraps arbitrary
+protected files. Devirtualizing a target does NOT give you the protector's
+source. Decide which one you want before starting.
+2. THE 3.12 PROTECTOR IS X64 ADDEND STUBS, NOT A TABLE
+The self-protected 3.12 runtime does not use a flat opcode table at rest. It
+uses threaded x64 stubs:
+    add r64, imm32 ; jmp r64
+    add rax, imm32 ; jmp rax
+We counted 7,114 stubs across the two VM sections (.Io' and .?&d): 6,120 of the
+r64 form and 994 of the rax form. A call-pushed token resolves as
+    target = call_site + 5 + imm32
+1,076 distinct targets resolved statically; 1,366 targets were observed in the
+captured traces. No 256-entry dword/VA/rel/qword/permutation selector table
+exists in the materialized 3.12 console image at rest. Trap the live dispatch
+instead.
+3. STATIC VS OBSERVED VS PROVEN
+Keep the three counts separate or your numbers will lie:
+  - 7,114 stubs total, 6,038 unresolved statically
+  - 1,076 targets resolved statically from call-push tokens
+  - 1,366 distinct targets observed across captured traces
+  - 1,224 handler semantics embedded: 454 proven, 22 provisional, 748 unknown
+  - overlap with output-table handlers: 0 of 512
+A byte-identity comparison against legacy binaries is not recomputable from
+this tree: the comparison dataset is not shipped and the status row is marked
+unresolved. Do not quote legacy identity numbers as if this tree re-measured
+them.
+4. THE 3.12 PACKET FORMAT
+Bytecode is read as 4-byte packets with two encodings (d1 and d2) and a rolling
+bswap/xor/add key chain. The output walker accepts instruction lengths 1-5 and
+extracts immediates for 1-, 2- and 4-byte operands; the recovered length
+histogram is 213/30/8/0/5 (no 8-byte immediate is implemented). The decoder
+validated 728/728 packets in the trace set and 727/727 consecutive packet pairs.
+Trace11 runs a 13-packet cycle and t12 walks backward. Do not assume 3.11 opcode
+numbering; decode from the packet chain and validate every packet before lifting.
+5. UNPACKING THE 3.12 ENGINE
+3.12 dropped the XOR layer. Zero-raw sections (.text, .rdata, .data, .pdata,
+.Io') are plain raw LZMA1 with lc=3, lp=0, pb=2, dict=16 MiB, EOS marker, and no
+properties header. All 12 zero-raw sections carry EOS-terminated streams:
+4/12 are decode-verified byte-exact against embedded streams, 1/12 is
+relocation-exact, and 7/12 retain residual bytes after base relocations. Four
+items remain boundaries: relocation offset table, runtime pointer patch table,
+stream descriptor table, and runtime globals/BSS. The shipped fixture embeds
+four complete streams whose raw SHA-256s are checked by the selftest; the other
+eight sections are represented by metadata/hash rows, not full decode fixtures.
+6. LIVE CAPTURE RIGS THAT WORK WITHOUT A KERNEL DRIVER
+- Normal launch + ReadProcessMemory polling: poll VirtualQueryEx over
+  [ImageBase, ImageBase+SizeOfImage), read committed regions, store a flat
+  buffer where file offset == RVA. Wait for .text/.rdata to fill and the core
+  hash to settle.
+- Unicorn emulation with faithful TEB/PEB pages: works for tracing specific
+  handlers, not for guessing missing state. Synthetic TEB/PEB pages fault.
+- VEH / hardware breakpoints: only after startup; 3.12 keeps anti-debug checks
+  in the runtime. Arm after the image has settled and forward first-chance
+  exceptions.
+- Do NOT use kernel drivers on a machine that cannot tolerate a crash. We do
+  not ship one. If a technique risks the hardware, drop it and say so.
+7. OUTPUT ARTIFACTS STILL USE TABLES
+A protected target built by 3.12 keeps the classic dispatch: two 256-entry
+dword tables (one in .vmp0, one in .vmp2), 256/256 recovered opcode lengths,
+static heads and the runtime VM. The shipped output fixture has two tables at
+file 0x760a4 and 0x1eda04 (both extracted and hash-checked), 4 static heads
+totalling 1,696 instructions, and 265,787 decoded trace instructions. Handler
+semantics from the 3.12 protector do not overlap those output-table handlers
+(0/512), so lifting stays unresolved (0/1,696, VM_UNRESOLVED) unless you
+recover output handler bodies separately. The shipped deobfuscator therefore
+extracts tables, lengths and heads and walks packets; it does not emit resolved
+code for this output binary.
+8. THE GUI IS REAL QT 5.6.0
+The 3.12 GUI is a static x64 Qt 5.6.0 build: 77 src sources (plus 12 shared
+core/addon files) and 77 headers listed in Vmp312Gui.pro, 285 UI messages (3.12 adds Dark, Light, Theme), 127 PNG
+icons, dark.qss and light.qss, real system theme detection (AppsUseLightTheme
+under HKCU Personalize via RegOpenKeyExW/RegQueryValueExW, DwmSetWindowAttribute
+attribute 20 with fallback 19 on window handles), 74 matching basename pairs
+plus standalone helpers. Some Qt classes are thin wrappers, while MainWindow,
+the dialogs, property managers, script editor and selftest carry the substance.
+The real project load/save is XML through vmpcfg, and Compile is wired into the
+protect pipeline. The Qt selftest runs 144 checks. A separate Win32 GUI model
+covers 72 app QMeta classes (selftest_121).
+9. THE TRANSIENT VALUES - WHAT IS ACTUALLY MISSING
+Some values exist for microseconds and are never written to disk: rolling key
+state, per-build seeds, section-name seeds, runtime string keys, mutation
+junk. We recovered formulas and constants where they were observed, and marked
+everything else unknown. Never substitute a default constant and call it
+recovered. A blind audit catches that immediately, and it is right to.
+10. HONESTY IS PART OF THE TOOL
+Keep a status table in the code and print it in the selftest. This tree carries
+454 proven, 22 provisional and 748 unknown handler semantics; 0/512 output
+handler-slot matches and 0/1,696 lifted; and no vendor source. Legacy 3.11
+measurements are marked as legacy (kLegacy* string catalog tables with their
+3.11 image RVAs and 3.11.0/2835 rows, real x86 byte-run vectors, retained
+handler bodies). If your tool cannot tell verified from derived from unknown,
+it is not a reconstruction, it is a demo with good lighting.
+11. THE TREE
+- core/         engine, PE pipeline, unpacker_312, resources, errors
+- runtime/      VM model, stubs, semantics inc, anti-debug, shell ext
+- deobfuscate/  table extractor, length extractor, CFG, v312 packet walker/lifter
+- VMProtect/    GUI logic, expectations, compile wiring
+- VMProtectQt/  Qt 5.6 project, resources, 89 sources + 77 headers listed, selftest
+- VMProtectCon/ console front end
+- sdk/          SDK bindings (C/C++, Go, Rust, VB6, Pascal, ASM)
+- addons/       numbered evidence addons and tools
+- tests/        124 selftests + fixtures (in the sealed source zip)
+- msvc/         VS2022 solution and project files with in-tree relative paths

@@ -7,7 +7,7 @@
 #include <cstring>
 #include <limits>
 #include <sstream>
-namespace vmp311 {
+namespace vmp312 {
 namespace resources {
 namespace {
 std::uint16_t rd16(const std::uint8_t* p, std::size_t o) noexcept {

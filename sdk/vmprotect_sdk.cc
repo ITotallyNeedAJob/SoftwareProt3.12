@@ -235,7 +235,7 @@ std::uint32_t image_crc32(const std::uint8_t* data, std::size_t size)
 {
     if (data == nullptr)
         return 0u;
-    return vmp311::integrity::crc32_bytewise(data, size, 0u);
+    return vmp312::integrity::crc32_bytewise(data, size, 0u);
 }
 bool read_self_image(std::vector<std::uint8_t>* out)
 {
@@ -531,7 +531,7 @@ static void check(bool ok, const char* what)
     }
 }
 #define CHECK(expr) check((expr), #expr)
-#ifndef VMP311_NO_MAIN
+#ifndef VMP312_NO_MAIN
 int main()
 {
     CHECK(SERIAL_STATE_SUCCESS == 0);
@@ -569,8 +569,8 @@ int main()
     VMProtectBeginUltraLockByKey("ultra-key");
     VMProtectEnd();
     CHECK(true);
-    CHECK(vmp_sdk_detail::contains_marker(vmp311::integrity::kEvMarkerTable,
-                                            vmp311::integrity::kEvMarkerTableLen));
+    CHECK(vmp_sdk_detail::contains_marker(vmp312::integrity::kEvMarkerTable,
+                                            vmp312::integrity::kEvMarkerTableLen));
     CHECK(!vmp_sdk_detail::contains_marker(fixtures::xut::plain_slice,
                                             fixtures::xut::slice_size));
     CHECK(vmp_sdk_detail::contains_vm_artifact("VirtualBox Guest Additions"));

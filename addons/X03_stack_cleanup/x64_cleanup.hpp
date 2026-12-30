@@ -1,8 +1,8 @@
-#ifndef VMP311_X03_CLEANUP_HPP
-#define VMP311_X03_CLEANUP_HPP
+#ifndef VMP312_X03_CLEANUP_HPP
+#define VMP312_X03_CLEANUP_HPP
 #include <cstddef>
 #include <cstdint>
-namespace vmp311 {
+namespace vmp312 {
 namespace x03 {
 enum class CleanupKind : std::uint8_t {
 None = 0u,

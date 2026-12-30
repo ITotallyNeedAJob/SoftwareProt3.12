@@ -5,7 +5,7 @@
 #include <limits>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace imports {
 const std::uint8_t kEvImportDesc[] = {
     0x64,0x46,0x42,0x05,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x7E,0xF4,0x3C,0x03,0x00,0x90,0xD0,0x02,
@@ -842,10 +842,10 @@ bool selftest() {
 }
 }
 }
-#ifdef VMP311_IMPORTS_SELFTEST_MAIN
-#ifndef VMP311_NO_MAIN
+#ifdef VMP312_IMPORTS_SELFTEST_MAIN
+#ifndef VMP312_NO_MAIN
 int main() {
-    return vmp311::imports::selftest() ? 0 : 1;
+    return vmp312::imports::selftest() ? 0 : 1;
 }
 #endif
 #endif

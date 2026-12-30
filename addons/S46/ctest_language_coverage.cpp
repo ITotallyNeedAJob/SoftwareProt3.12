@@ -6,7 +6,7 @@
 #include <iterator>
 #include <string>
 #include <vector>
-using namespace vmp311;
+using namespace vmp312;
 namespace {
 int checks = 0;
 int failures = 0;
@@ -61,7 +61,7 @@ const LangMessage& m = kMessages[i];
 check(m.id == static_cast<LangString>(i), "enum order");
 check(m.key && m.key[0] != '\0', "key present");
 if (i < 282u) check(m.evidence.img_keytab == kKeyTableRva + 8u * static_cast<std::uint32_t>(i), "keytab offset");
-else check(m.evidence.img_keytab == kNoOffset, "new key no 3.11 evidence");
+else check(m.evidence.img_keytab == kNoOffset, "new key no legacy evidence");
 for (std::size_t j = 0; j < kLanguageCount; ++j) {
 const char* v = m.value[j];
 check(v && v[0] != '\0', "translation present");

@@ -4,7 +4,7 @@
 #include <fstream>
 #include <iterator>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 const char* const kDefaultLanguage = "en";
 const LangFileInfo kLangFiles[kLanguageCount] = {
     { LangId::en, "en", "en.lng", "UTF-8", 10354u, 285u },

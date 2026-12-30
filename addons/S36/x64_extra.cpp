@@ -1,6 +1,6 @@
 #include "x64_extra.hpp"
 #include <cstring>
-namespace vmp311 {
+namespace vmp312 {
 namespace x64 {
 namespace extra {
 namespace {

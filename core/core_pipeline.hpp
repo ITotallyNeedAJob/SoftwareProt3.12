@@ -1,5 +1,5 @@
-#ifndef VMP11_CORE_PIPELINE_HPP
-#define VMP11_CORE_PIPELINE_HPP
+#ifndef VMP312_CORE_PIPELINE_HPP
+#define VMP312_CORE_PIPELINE_HPP
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
@@ -11,7 +11,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
-namespace vmp11 {
+namespace vmp312 {
 enum ProjectOption : uint32_t {
     cpDebugMode             = 0x00000002,
     cpCryptValues           = 0x00000008,

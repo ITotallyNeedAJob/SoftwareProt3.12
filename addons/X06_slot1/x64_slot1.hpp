@@ -1,8 +1,8 @@
-#ifndef VMP311_X06_SLOT1_HPP
-#define VMP311_X06_SLOT1_HPP
+#ifndef VMP312_X06_SLOT1_HPP
+#define VMP312_X06_SLOT1_HPP
 #include <cstddef>
 #include <cstdint>
-namespace vmp311 {
+namespace vmp312 {
 namespace x06 {
 enum class SlotAccess : std::uint8_t {
 None = 0u,

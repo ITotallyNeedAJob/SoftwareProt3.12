@@ -1,11 +1,11 @@
-#ifndef VMP11_UTILS_HPP
-#define VMP11_UTILS_HPP
+#ifndef VMP312_UTILS_HPP
+#define VMP312_UTILS_HPP
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp11 {
+namespace vmp312 {
 namespace util {
 bool hex_nibble(char c, std::uint8_t &value) noexcept;
 std::string hex_encode(const void *data, std::size_t size, bool upper = false);
@@ -117,7 +117,7 @@ inline std::vector<std::uint8_t> base64_decode(const std::vector<std::uint8_t> &
 }
 }
 }
-namespace vmp11 {
+namespace vmp312 {
 using util::adler32;
 using util::base64_decode;
 using util::base64_encode;

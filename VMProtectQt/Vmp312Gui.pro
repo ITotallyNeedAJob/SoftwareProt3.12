@@ -4,7 +4,7 @@ TEMPLATE = app
 CONFIG += c++11 console release
 CONFIG -= app_bundle debug
 QMAKE_CXXFLAGS += /std:c++17
-LIBS += advapi32.lib
+LIBS += advapi32.lib dwmapi.lib
 INCLUDEPATH += $$PWD/src $$PWD/../core $$PWD/../addons/S19/src $$PWD/../addons/S20
 SOURCES += \
     ../core/project_config.cpp \
@@ -75,6 +75,7 @@ HEADERS += \
     src/SectionPropertyManager.h \
     src/SegmentPropertyManager.h \
     src/SettingsDialog.h \
+    src/theme_win.h \
     src/StackDecoder.h \
     src/StringListEdit.h \
     src/StringProperty.h \
@@ -152,6 +153,7 @@ SOURCES += \
     src/SectionPropertyManager.cpp \
     src/SegmentPropertyManager.cpp \
     src/SettingsDialog.cpp \
+    src/theme_win.cpp \
     src/StackDecoder.cpp \
     src/StringListEdit.cpp \
     src/StringProperty.cpp \

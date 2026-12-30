@@ -9,7 +9,7 @@
 #include <ctime>
 #include <fstream>
 #include <limits>
-namespace vmp311 {
+namespace vmp312 {
 namespace os_layer {
 #include "tables.inc"
 namespace {
@@ -1421,7 +1421,7 @@ bool selftest() {
     core.HookAPIs();
     VMP_CHECK(core.hook_manager().count() == 13);
     core.UnhookAPIs();
-    const char* image_path = std::getenv("VMP311_IMAGE");
+    const char* image_path = std::getenv("VMP312_IMAGE");
     if (image_path && *image_path) {
         std::ifstream f(image_path, std::ios::binary | std::ios::ate);
         if (f) {
@@ -1465,8 +1465,8 @@ bool selftest() {
 }
 }
 }
-#if defined(VMP311_OSLAYER_SELFTEST_MAIN)
-#ifndef VMP311_NO_MAIN
-int main() { return vmp311::os_layer::selftest() ? 0 : 1; }
+#if defined(VMP312_OSLAYER_SELFTEST_MAIN)
+#ifndef VMP312_NO_MAIN
+int main() { return vmp312::os_layer::selftest() ? 0 : 1; }
 #endif
 #endif

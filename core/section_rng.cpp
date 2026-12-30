@@ -2,7 +2,7 @@
 #include "section_rng.hpp"
 #include <algorithm>
 #include <cstring>
-namespace vmp311 {
+namespace vmp312 {
 namespace section_rng {
 const char kAlnum62[] =
     "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";

@@ -290,7 +290,7 @@ std::vector<std::uint8_t> decoded;
 std::size_t consumed = 0u;
 std::string lzma_error;
 const std::size_t max_out = static_cast<std::size_t>(spec.out_len) + 0x4000u;
-if (!vmp311::unpack312::unpack_section(payload, payload_size, spec.payload_rel_off,
+if (!vmp312::unpack312::unpack_section(payload, payload_size, spec.payload_rel_off,
 decoded, max_out, &consumed, &lzma_error)) {
 if (error != nullptr) *error = std::string("stream decode failed for ") + spec.name + ": " + lzma_error;
 return false;

@@ -1,12 +1,12 @@
-#ifndef VMP311_ALLOCATOR_HPP
-#define VMP311_ALLOCATOR_HPP
+#ifndef VMP312_ALLOCATOR_HPP
+#define VMP312_ALLOCATOR_HPP
 #include <array>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace allocator {
 constexpr std::uint32_t kRuntimeBase        = 0x007C0000u;
 constexpr std::uint32_t kOriginalBase       = 0x00400000u;
@@ -131,7 +131,7 @@ struct Verification {
 struct VersionDelta {
     const char* feature;
     const char* legacy_source;
-    const char* vmp311_evidence;
+    const char* legacy_evidence;
 };
 const EvidenceRecord* evidence_table();
 std::size_t            evidence_count();

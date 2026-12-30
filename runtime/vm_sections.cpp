@@ -3421,7 +3421,7 @@ int Validator::selftest() {
 }
 }
 #ifndef VM_SECTIONS_NO_MAIN
-#ifndef VMP311_NO_MAIN
+#ifndef VMP312_NO_MAIN
 int main(int argc, char** argv) {
     (void)argc;
     (void)argv;

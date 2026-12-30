@@ -156,14 +156,14 @@ set(VMP_UNITS
   utils/utils.cpp
   utils/scripts.cpp
 )
-option(VMP_BUILD_RECONSTRUCTED_TARGETS "Build the reconstructed 3.11 targets" ON)
+option(VMP_BUILD_RECONSTRUCTED_TARGETS "Build the reconstructed 3.12 targets" ON)
 if(VMP_BUILD_RECONSTRUCTED_TARGETS)
   add_compile_definitions(VMP_RECONSTRUCTED_MODE=1)
 else()
   add_compile_definitions(VMP_RECONSTRUCTED_MODE=0)
 endif()
 add_library(vmp312 STATIC ${VMP_UNITS})
-target_compile_definitions(vmp312 PRIVATE VMP311_NO_MAIN VMP_CONSOLE_SELFTEST)
+target_compile_definitions(vmp312 PRIVATE VMP312_NO_MAIN VMP_CONSOLE_SELFTEST)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests")
 enable_testing()
 set(VMP_SELFTESTS
@@ -560,7 +560,7 @@ set(VMP_FINAL_EXTRA
   "selftest_125_vmp312_deobfuscate|tests/selftest_125_vmp312_deobfuscate.cpp,deobfuscate/v312_tables.cpp,deobfuscate/v312_lengths.cpp,deobfuscate/v312_walker.cpp,deobfuscate/v312_lifter.cpp,deobfuscate/v312_packets.cpp,deobfuscate/json_util.cpp|"
 )
 file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/s42_slot")
-add_library(vmp_s20_fixtures STATIC tests/s20_fixtures.cpp)
+add_library(vmp_s20_fixtures STATIC tests/s20_fixtures.cpp tests/s20_fixtures_key.cpp)
 foreach(vmp_final_entry IN LISTS VMP_FINAL_EXTRA)
   string(REPLACE "|" ";" vmp_final_parts "${vmp_final_entry}")
   list(GET vmp_final_parts 0 vmp_final_name)

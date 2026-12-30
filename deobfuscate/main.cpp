@@ -14,7 +14,7 @@ namespace {
 bool malformed_pe_selftest() {
     const std::string path =
         (std::filesystem::temp_directory_path() /
-         "vmp311_selftest_malformed_pe.bin").string();
+         "vmp312_selftest_malformed_pe.bin").string();
     std::string bytes(0x40u, '\0');
     bytes[0u] = 'M';
     bytes[1u] = 'Z';

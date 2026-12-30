@@ -10,7 +10,7 @@
 #include <fstream>
 #include <limits>
 #include <stdexcept>
-namespace vmp11 {
+namespace vmp312 {
 namespace util {
 namespace {
 const char kHexLower[] = "0123456789abcdef";
@@ -499,14 +499,14 @@ std::string get_temp_file_path_name(const char *extension) {
     std::uint64_t state = static_cast<std::uint64_t>(
         std::chrono::high_resolution_clock::now().time_since_epoch().count());
     for (int attempt = 0; attempt < 64; ++attempt) {
-        std::string name = "vmp11_" +
+        std::string name = "vmp312_" +
             hex_encode(&state, sizeof(state)) + "_" +
             std::to_string(xorshift64(state) & 0xFFFFFFFFu) +
             (extension ? extension : ".tmp");
         auto candidate = dir / name;
         if (!std::filesystem::exists(candidate, ec)) return candidate.generic_string();
     }
-    return (dir / "vmp11.tmp").generic_string();
+    return (dir / "vmp312.tmp").generic_string();
 }
 bool create_directories(const char *path) {
     if (!path || !*path) return false;

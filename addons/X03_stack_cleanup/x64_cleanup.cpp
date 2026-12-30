@@ -1,5 +1,5 @@
 #include "x64_cleanup.hpp"
-namespace vmp311 {
+namespace vmp312 {
 namespace x03 {
 namespace {
 const std::uint8_t e001[]{0x48u,0x8du,0x64u,0x24u,0x10u};

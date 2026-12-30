@@ -700,7 +700,7 @@ struct CaptureLayout {
         }
     }
 };
-struct RuntimeState311 {
+struct RuntimeState312 {
     std::array<std::uint8_t, NativeContextLayout::kSize> native_raw{};
     bool native_raw_valid{false};
     GuardPageSet guards;
@@ -717,9 +717,9 @@ struct RuntimeState311 {
     std::uint32_t validation_checks{0u};
     std::uint32_t validation_failures{0u};
 };
-struct VmContext311 {
+struct VmContext312 {
     FullVmContext    core;
-    RuntimeState311  runtime;
+    RuntimeState312  runtime;
     std::uint32_t gpr(Gpr r) const { return core.gpr(r); }
     void set_gpr(Gpr r, std::uint32_t v) { core.set_gpr(r, v); }
     std::uint32_t read_u32(std::uint32_t a) const { return core.read_u32(a); }
@@ -728,18 +728,18 @@ struct VmContext311 {
 };
 static_assert(sizeof(std::uint32_t) == 4u, "x86-32 guest words");
 static_assert(sizeof(std::uint16_t) == 2u, "x86-32 segments");
-static_assert(offsetof(RuntimeState311, native_raw) == 0u, "raw CONTEXT at 0");
-static_assert(offsetof(RuntimeState311, native_raw_valid) == 716u, "raw CONTEXT flag");
-static_assert(offsetof(RuntimeState311, guards) == 720u, "guard set offset stable");
-static_assert(offsetof(RuntimeState311, selector) == 916u, "CTX selector window");
-static_assert(offsetof(RuntimeState311, keys) == 956u, "rolling key state");
-static_assert(offsetof(RuntimeState311, kind) == 1008u, "capture kind");
-static_assert(offsetof(RuntimeState311, image_base) == 1012u, "image base");
-static_assert(offsetof(RuntimeState311, dispatch_rva) == 1016u, "dispatch RVA");
-static_assert(offsetof(RuntimeState311, handler_target_rva) == 1020u, "handler RVA");
-static_assert(offsetof(RuntimeState311, calling_context_hash) == 1024u, "dedupe hash");
-static_assert(offsetof(RuntimeState311, tid) == 1032u, "thread id");
-static_assert(offsetof(RuntimeState311, tuple) == 1036u, "15-dword tuple");
+static_assert(offsetof(RuntimeState312, native_raw) == 0u, "raw CONTEXT at 0");
+static_assert(offsetof(RuntimeState312, native_raw_valid) == 716u, "raw CONTEXT flag");
+static_assert(offsetof(RuntimeState312, guards) == 720u, "guard set offset stable");
+static_assert(offsetof(RuntimeState312, selector) == 916u, "CTX selector window");
+static_assert(offsetof(RuntimeState312, keys) == 956u, "rolling key state");
+static_assert(offsetof(RuntimeState312, kind) == 1008u, "capture kind");
+static_assert(offsetof(RuntimeState312, image_base) == 1012u, "image base");
+static_assert(offsetof(RuntimeState312, dispatch_rva) == 1016u, "dispatch RVA");
+static_assert(offsetof(RuntimeState312, handler_target_rva) == 1020u, "handler RVA");
+static_assert(offsetof(RuntimeState312, calling_context_hash) == 1024u, "dedupe hash");
+static_assert(offsetof(RuntimeState312, tid) == 1032u, "thread id");
+static_assert(offsetof(RuntimeState312, tuple) == 1036u, "15-dword tuple");
 static_assert(sizeof(GuardPageSet::pages) == 8u * sizeof(GuardPage),
               "eight guard pages, contiguous");
 static_assert(VmConst::kCtxBias == 0x5A1E4780u, "ESI_0 fold constant");
@@ -799,7 +799,7 @@ inline void validate_context_offsets(CheckReport& r) {
              "VM stack follows memory");
     r.expect(off(&c.last_error) >= off(&c.stack) + sizeof(DataStack),
              "last_error follows stack");
-    VmContext311 whole;
+    VmContext312 whole;
     r.expect(reinterpret_cast<const std::uint8_t*>(&whole.core) ==
                  reinterpret_cast<const std::uint8_t*>(&whole),
              "complete context embeds W1A core at offset 0");

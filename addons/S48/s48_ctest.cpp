@@ -3,7 +3,7 @@
 #include <cstdio>
 #include <fstream>
 #include <cstring>
-using namespace vmp311::s48;
+using namespace vmp312::s48;
 namespace {
 int g_bad = 0;
 void check(bool condition, const char* what) {

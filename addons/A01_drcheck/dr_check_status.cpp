@@ -5,15 +5,15 @@ namespace a01 {
 namespace {
 const std::vector<EvidenceRow>& table() {
     static const std::vector<EvidenceRow> t = {
-        {1u, Status::Inferred, Confirmation::NotConfirmed, "A12-09", "3.10.1 published DR aggregate; 3.11 retention inferred"},
-        {2u, Status::Unresolved, Confirmation::NotConfirmed, "A12-UNRESOLVED-2", "3.11 retention of the 3.10.1 check not measured"},
+        {1u, Status::Inferred, Confirmation::NotConfirmed, "A12-09", "3.10.1 published DR aggregate; legacy retention inferred"},
+        {2u, Status::Unresolved, Confirmation::NotConfirmed, "A12-UNRESOLVED-2", "legacy retention of the 3.10.1 check not measured"},
         {3u, Status::Absent, Confirmation::NotConfirmed, "IMG", "no DR-read instruction bytes attributable to the check"},
         {4u, Status::Absent, Confirmation::NotConfirmed, "IMG", "no GetThreadContext or context API literal"},
         {5u, Status::Absent, Confirmation::NotConfirmed, "R012", "evidence inventory contains no DR byte sites"},
         {6u, Status::Observed, Confirmation::NotConfirmed, "CAP26", "minidump DR0-DR7 preserved as harness configuration state"},
         {7u, Status::Observed, Confirmation::NotConfirmed, "W1C", "716-byte contexts carry armed DR0 execute slots"},
         {8u, Status::Observed, Confirmation::NotConfirmed, "FULLMEM", "hardware breakpoint logs carry armed DR state"},
-        {9u, Status::Unresolved, Confirmation::NotConfirmed, "EVIDENCE-046", "no native 3.11 DR aggregate byte sequence located"},
+        {9u, Status::Unresolved, Confirmation::NotConfirmed, "EVIDENCE-046", "no native legacy DR aggregate byte sequence located"},
         {10u, Status::Observed, Confirmation::NotConfirmed, "A04-D08", "negative whole-image API scan recorded"},
         {11u, Status::Absent, Confirmation::NotConfirmed, "A22", "DR0-DR7 run abandoned before deployment"},
         {12u, Status::Inferred, Confirmation::NotConfirmed, "STARTUP-15", "DR aggregate rejection rule modelled, not byte-confirmed"}

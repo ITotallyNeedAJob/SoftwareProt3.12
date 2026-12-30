@@ -1,7 +1,7 @@
-#ifndef VMP11_LICENSE_MANAGER_HPP
-#define VMP11_LICENSE_MANAGER_HPP
+#ifndef VMP312_LICENSE_MANAGER_HPP
+#define VMP312_LICENSE_MANAGER_HPP
 #include "license_common.hpp"
-namespace vmp11 {
+namespace vmp312 {
 int runSelftest(std::ostream& out);
 }
 #endif

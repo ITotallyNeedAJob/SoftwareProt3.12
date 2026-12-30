@@ -1,5 +1,5 @@
 #include "x64_slot1.hpp"
-namespace vmp311 {
+namespace vmp312 {
 namespace x06 {
 namespace {
 const std::uint8_t e001[]{0x49u,0x89u,0x54u,0x21u,0x08u};

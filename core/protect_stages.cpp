@@ -187,10 +187,10 @@ bool apply_virtualize(std::vector<std::uint8_t>& image, std::uint32_t seed,
 }
 bool apply_pack(std::vector<std::uint8_t>& image, std::uint32_t seed,
                 std::string* err, std::string* reason) {
-    vmp311::packer20::PeInfo pe;
-    if (!vmp311::packer20::parse_pe(image, pe, err))
+    vmp312::packer20::PeInfo pe;
+    if (!vmp312::packer20::parse_pe(image, pe, err))
         return reject("pack: invalid PE image", err, reason);
-    const vmp311::packer20::SectionSpec* target = nullptr;
+    const vmp312::packer20::SectionSpec* target = nullptr;
     for (std::uint32_t i = 0u; i < pe.section_count; ++i) {
         if (pe.sections[i].name == ".s20src" && pe.sections[i].raw_size != 0u &&
             pe.sections[i].virtual_size != 0u) {
@@ -203,32 +203,32 @@ bool apply_pack(std::vector<std::uint8_t>& image, std::uint32_t seed,
     const std::vector<std::uint8_t> plaintext(
         image.begin() + static_cast<std::ptrdiff_t>(target->raw_ptr),
         image.begin() + static_cast<std::ptrdiff_t>(target->raw_ptr + target->raw_size));
-    const std::vector<std::uint8_t> compressed = vmp311::packer20::rle_compress(plaintext);
-    vmp311::packer20::VariantSpec spec;
-    std::vector<vmp311::packer20::SectionSpec> sections;
+    const std::vector<std::uint8_t> compressed = vmp312::packer20::rle_compress(plaintext);
+    vmp312::packer20::VariantSpec spec;
+    std::vector<vmp312::packer20::SectionSpec> sections;
     std::uint32_t dest = 0u;
     std::uint32_t payload_ptr = 0u;
     std::uint32_t delta = 0u;
-    if (!vmp311::packer20::build_arbitrary_spec(pe, plaintext.size(), compressed.size(),
+    if (!vmp312::packer20::build_arbitrary_spec(pe, plaintext.size(), compressed.size(),
                                                  image.size(), spec, sections, dest,
                                                  payload_ptr, delta, err))
         return reject("pack: cannot build arbitrary section spec", err, reason);
-    const vmp311::packer20::SectionSpec* payload = vmp311::packer20::find_section(spec, spec.payload_name);
+    const vmp312::packer20::SectionSpec* payload = vmp312::packer20::find_section(spec, spec.payload_name);
     if (payload == nullptr) return reject("pack: payload section missing", err, reason);
     std::vector<std::uint8_t> packed = image;
     packed.resize(static_cast<std::size_t>(payload->raw_ptr) + payload->raw_size, 0u);
-    if (!vmp311::packer20::apply_header_fixes(packed, pe, spec, sections, err))
+    if (!vmp312::packer20::apply_header_fixes(packed, pe, spec, sections, err))
         return reject("pack: header fixes failed", err, reason);
-    const std::vector<vmp311::packer20::XutAnchor> anchors = vmp311::packer20::evidence_anchors();
+    const std::vector<vmp312::packer20::XutAnchor> anchors = vmp312::packer20::evidence_anchors();
     const std::uint64_t key_size = static_cast<std::uint64_t>(anchors[0u].key_offset) + compressed.size();
     const std::vector<std::uint8_t> key = keystream(seed, static_cast<std::size_t>(key_size));
-    const std::vector<vmp311::packer20::PayloadRegion> regions = {
-        vmp311::packer20::PayloadRegion{payload_ptr + delta, dest, anchors[0u].key_offset,
-                                        vmp311::packer20::RegionKind::Encrypted, compressed}};
-    if (!vmp311::packer20::emit_payload(packed, spec, regions, key, err))
+    const std::vector<vmp312::packer20::PayloadRegion> regions = {
+        vmp312::packer20::PayloadRegion{payload_ptr + delta, dest, anchors[0u].key_offset,
+                                        vmp312::packer20::RegionKind::Encrypted, compressed}};
+    if (!vmp312::packer20::emit_payload(packed, spec, regions, key, err))
         return reject("pack: payload emission failed", err, reason);
     std::vector<std::uint8_t> check(static_cast<std::size_t>(spec.size_of_image), 0u);
-    if (!vmp311::packer20::materialize_sections(packed, spec, regions, key, check, err))
+    if (!vmp312::packer20::materialize_sections(packed, spec, regions, key, check, err))
         return reject("pack: section round-trip failed", err, reason);
     image = std::move(packed);
     return true;

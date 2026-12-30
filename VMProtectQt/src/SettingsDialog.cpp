@@ -1,6 +1,9 @@
 #include "SettingsDialog.h"
 #include "vmp_core_targets.h"
+#include "theme_win.h"
 #include <QtWidgets/QCheckBox>
+#include <QtWidgets/QApplication>
+#include <QtCore/QCoreApplication>
 SettingsDialog::SettingsDialog(QWidget * parent)
     : Dialog(parent)
     , m_themeCombo(Q_NULLPTR)
@@ -40,11 +43,14 @@ void SettingsDialog::helpClicked()
 void SettingsDialog::themeChanged(int value)
 {
     if (value == 0)
-        value = VmpSettings::instance().systemDark() ? 2 : 1;
-    const QString resource = (value == 2) ? QStringLiteral(":/dark.qss") : QStringLiteral(":/light.qss");
-    QFile styleFile(resource);
-    if (!styleFile.open(QIODevice::ReadOnly | QIODevice::Text))
+        value = vmpSystemPrefersDark() ? 2 : 1;
+    const bool dark = (value == 2);
+    const QString sheet = vmpThemeStyleSheet(dark);
+    if (sheet.isEmpty())
         return;
-    setStyleSheet(QString::fromUtf8(styleFile.readAll()));
-    m_dark = (value == 2);
+    setStyleSheet(sheet);
+    if (QApplication * app = qobject_cast<QApplication *>(QCoreApplication::instance()))
+        app->setStyleSheet(sheet);
+    vmpApplyTitleBarTheme(window(), dark);
+    m_dark = dark;
 }

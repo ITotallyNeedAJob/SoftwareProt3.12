@@ -12,7 +12,7 @@ namespace shellext {
 const Evidence kEvidence[] = {
     {"E01", "REFERENCE SHELL E01",
      "34b51664385aba47a8db4253f49dc7d3",
-     "CLSID_VMPContextMenu = {6416B534-5A38-47BA-A8DB-4253F49DC7D3}; 3.11 DLL uses the same interface contract",
+     "CLSID_VMPContextMenu = {6416B534-5A38-47BA-A8DB-4253F49DC7D3}; 3.12 Ext32 DLL uses the same interface contract",
      "observed"},
     {"E02", "REFERENCE SHELL E02", "",
      "ContextMenuExt : public IShellExtInit, public IContextMenu3",
@@ -110,15 +110,15 @@ const Evidence kEvidence[] = {
      "version resource OriginalFilename = \"VMProtect_Ext.dll\"",
      "observed"},
     {"E31", "p02:F013", "",
-     "3.11 installer task shellintegration = 'Integrate into shell', default OFF",
+     "installer task shellintegration = 'Integrate into shell', default OFF",
      "observed"},
     {"E32", "p02:F016 install_script:32-33",
      "56004d00500072006f0074006500630074005f00450078007400330032002e0064006c006c00",
-     "3.11 shell extension DLL VMProtect_Ext32.dll, Flags: restartreplace regserver ignoreversion 32bit",
+     "shell extension DLL VMProtect_Ext32.dll, Flags: restartreplace regserver ignoreversion 32bit",
      "observed"},
     {"E33", "p02:F026 install_script:33",
      "56004d00500072006f0074006500630074005f00450078007400360034002e0064006c006c00",
-     "3.11 VMProtect_Ext64.dll only when IsWin64, 64bit flag",
+     "VMProtect_Ext64.dll only when IsWin64, 64bit flag",
      "observed"},
     {"E34", "p02:F025 F026 PE evidence",
      "4c01",
@@ -140,7 +140,7 @@ const Evidence kEvidence[] = {
      "GUI host image contains 'IShellExtInit_Initialize' (0x70659B6) and 'QueryContextMenu' (0x70659EF) -- shell32 runtime, not VMP's own DLL",
      "observed"},
     {"E40", "image cross-check", "",
-     "3.11 shell extension DLL family confirmed by installer records and host image strings",
+     "shell extension DLL family confirmed by installer records and host image strings",
      "inferred"}
 };
 const std::size_t kEvidenceCount = sizeof(kEvidence) / sizeof(kEvidence[0]);

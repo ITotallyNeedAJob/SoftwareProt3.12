@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
-namespace vmp311 {
+namespace vmp312 {
 inline constexpr std::size_t kMessageCount = 285;
 inline constexpr std::size_t kLanguageCount = 5;
 inline constexpr std::uint32_t kNoOffset = 0xFFFFFFFFu;

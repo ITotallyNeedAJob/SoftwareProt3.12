@@ -45,6 +45,8 @@
 #include "TreePropertyEditor.h"
 #include "ButtonLineEdit.h"
 #include "project_config.hpp"
+#include "theme_win.h"
+#include <QtCore/QSettings>
 #include <QtWidgets/QCheckBox>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QDialogButtonBox>
@@ -352,6 +354,18 @@ int runV312G04SelfTest()
         VmpSettings::instance().setSystemDark(true);
         d.themeChanged(0);
         check(d.styleSheet().size() > 0, "SettingsDialog.themeChanged system-dark stylesheet loaded");
+        QFile lightFile(QStringLiteral(":/light.qss"));
+        QFile darkFile(QStringLiteral(":/dark.qss"));
+        const bool filesOpen = lightFile.open(QIODevice::ReadOnly | QIODevice::Text) && darkFile.open(QIODevice::ReadOnly | QIODevice::Text);
+        const QString lightText = filesOpen ? QString::fromUtf8(lightFile.readAll()) : QString();
+        const QString darkText = filesOpen ? QString::fromUtf8(darkFile.readAll()) : QString();
+        check(filesOpen && !lightText.isEmpty() && !darkText.isEmpty()
+              && vmpThemeStyleSheet(false) == lightText && vmpThemeStyleSheet(true) == darkText
+              && lightText != darkText,
+              "theme style sheets load real qrc dark/light resources");
+        const QSettings personalize(QStringLiteral("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize"), QSettings::NativeFormat);
+        const bool registryDark = (personalize.value(QStringLiteral("AppsUseLightTheme"), 1).toInt() == 0);
+        check(vmpSystemPrefersDark() == registryDark, "system dark preference matches AppsUseLightTheme registry value");
     }
     {
         AccordionWidget w;

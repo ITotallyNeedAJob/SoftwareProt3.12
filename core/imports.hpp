@@ -1,10 +1,10 @@
-#ifndef VMP311_IMPORTS_HPP
-#define VMP311_IMPORTS_HPP
+#ifndef VMP312_IMPORTS_HPP
+#define VMP312_IMPORTS_HPP
 #include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
-namespace vmp311 {
+namespace vmp312 {
 namespace imports {
 constexpr std::uint32_t kImageSize          = 0x05848000u;
 constexpr std::uint32_t kOriginalImageBase  = 0x00400000u;

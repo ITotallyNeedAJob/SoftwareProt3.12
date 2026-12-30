@@ -2,7 +2,7 @@
 #include "s20_fixtures.hpp"
 #include <cstring>
 #include <iostream>
-using namespace vmp311::packer;
+using namespace vmp312::packer;
 namespace {
 int bad(const std::string& m) {
     std::cerr << "FAIL " << m << "\n";

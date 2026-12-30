@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
-namespace vmp311::unpack312 {
+namespace vmp312::unpack312 {
 namespace {
 constexpr unsigned kNumStates = 12u;
 constexpr unsigned kNumPosStates = 1u << kPb;

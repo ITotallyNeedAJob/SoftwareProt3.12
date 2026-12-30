@@ -8,7 +8,7 @@
 #include <iostream>
 #include <random>
 #include <utility>
-namespace vmp11 {
+namespace vmp312 {
 namespace {
 class Sha1 {
 public:
